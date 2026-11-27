@@ -8,7 +8,7 @@
 
 Acesse a versão publicada: <https://garagemdeinovacao.com.br/ferramentas/rsl/>
 
-A Trilha é a ferramenta do curso *Uso de IA em revisões sistemáticas da literatura: aplicações, limites e boas práticas na pesquisa científica*, da Prof.ª Larissa Raposo. Em cada etapa, ela explica o que fazer, mostra como a IA pode ajudar de forma ética (com prompts prontos e links para as ferramentas), indica o que não deve ser delegado à IA e registra cada uso. No fim, gera o relatório, o rascunho da seção de metodologia, a declaração de uso de IA e as referências.
+A Trilha da Revisão Sistemática é uma ferramenta proveniente do curso *Uso de IA em revisões sistemáticas da literatura: aplicações, limites e boas práticas na pesquisa científica*, da Prof.ª Larissa Raposo. Em cada etapa, ela explica o que fazer, mostra como a IA pode ajudar de forma ética (com prompts prontos e links para as ferramentas), indica o que não deve ser delegado à IA e registra cada uso. No fim, gera o relatório, o rascunho da seção de metodologia, a declaração de uso de IA e as referências.
 
 > **Privacidade.** A ferramenta roda inteiramente no navegador. Nenhum dado é enviado a servidores: o progresso fica salvo no `localStorage` do próprio navegador e pode ser exportado como backup `.json`.
 
@@ -21,8 +21,6 @@ A Trilha é a ferramenta do curso *Uso de IA em revisões sistemáticas da liter
 - [Registro e semáforo de usos de IA](#registro-e-semáforo-de-usos-de-ia)
 - [Arquivos gerados](#arquivos-gerados)
 - [Arquitetura](#arquitetura)
-- [Como executar](#como-executar)
-- [Como implantar](#como-implantar)
 - [Como usar](#como-usar)
 - [Formato dos dados](#formato-dos-dados)
 - [Fundamentação metodológica](#fundamentação-metodológica)
@@ -123,28 +121,6 @@ Organização interna do JavaScript (IIFE em modo estrito):
 | Arquivos | `offerFile()` (download via `Blob`), `importFile()` (restauração de backup) |
 
 Dependências externas: apenas as fontes League Spartan, Didact Gothic e IBM Plex Mono, carregadas do Google Fonts. Sem elas, o navegador usa fontes do sistema e a ferramenta funciona normalmente.
-
-## Como executar
-
-Não há instalação. Escolha uma das opções:
-
-1. **Direto no navegador:** baixe o repositório e abra `index.html` em um navegador atual (Chrome, Edge, Firefox ou Safari).
-2. **Servidor local** (recomendado para testar downloads e importações):
-   ```bash
-   # Python 3
-   python3 -m http.server 8000
-   # ou Node.js
-   npx serve .
-   ```
-   Depois acesse `http://localhost:8000`.
-
-## Como implantar
-
-Por ser um arquivo estático, basta publicá-lo em qualquer hospedagem de páginas estáticas:
-
-- **GitHub Pages:** em *Settings → Pages*, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`. A ferramenta ficará em `https://<usuario>.github.io/<repositorio>/`.
-- **Servidor próprio** (Apache, Nginx, hospedagem compartilhada): copie `index.html` para a pasta desejada, por exemplo `/ferramentas/rsl/`.
-- Netlify, Vercel ou Cloudflare Pages também funcionam sem configuração.
 
 ## Como usar
 
