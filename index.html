@@ -1,0 +1,1998 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Trilha da Revisão Sistemática</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Didact+Gothic&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: identidade do curso "IA em Rev Sist" — fundo branco, vinho nos títulos em caixa-alta com fio cinza, texto cinza. */
+:root{
+  --bg:#fcfbfb; --surface:#ffffff; --surface-2:#f4f2f2; --ink:#2e2a2b; --muted:#737373; --line:#e3e3e3;
+  --accent:#a80633; --accent-ink:#ffffff; --accent-soft:#f8e8ed;
+  --green:#2b7a4b; --green-soft:#e2f1e7; --amber:#9a6208; --amber-soft:#faefd9; --red:#b3261e; --red-soft:#f9e0dd;
+  --shadow:none;
+  --f-display:"League Spartan","Glacial Indifference","Montserrat",system-ui,sans-serif;
+  --f-body:"Didact Gothic","Glacial Indifference",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#151113; --surface:#1d181a; --surface-2:#282124; --ink:#eee8ea; --muted:#aba2a5; --line:#3a3135;
+  --accent:#e8708f; --accent-ink:#1c0a10; --accent-soft:#3a1a24;
+  --green:#62c58c; --green-soft:#173326; --amber:#e3ab4d; --amber-soft:#3a2b12; --red:#f17468; --red-soft:#3d1a17; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#151113; --surface:#1d181a; --surface-2:#282124; --ink:#eee8ea; --muted:#aba2a5; --line:#3a3135;
+  --accent:#e8708f; --accent-ink:#1c0a10; --accent-soft:#3a1a24;
+  --green:#62c58c; --green-soft:#173326; --amber:#e3ab4d; --amber-soft:#3a2b12; --red:#f17468; --red-soft:#3d1a17; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;word-spacing:-.03em}
+h1,h2,h3,.btn,.field label,.flabel,.eyebrow{word-spacing:normal}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,1.25rem + 1.5vw,2.4rem);font-weight:700;letter-spacing:-.005em;color:var(--accent)}
+h2{font-size:1.2rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+.topbar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px}
+.brand-mark{width:34px;height:30px;border-radius:2px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.9rem;flex:none}
+.brand-txt{min-width:0}
+.brand-name{font-family:var(--f-display);font-weight:700;font-size:1rem;line-height:1.1}
+.brand-proj{color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-status{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.save-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.save-status.warn .dot{background:var(--red)}
+.top-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+.rail-label{font-family:var(--f-display);color:var(--accent)!important;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px 10px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.step-link{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.step-link:hover{background:var(--surface-2)}
+.step-link[aria-current="step"]{background:var(--accent-soft)}
+.step-num{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.step-link[aria-current="step"] .step-num{color:var(--accent);font-weight:500}
+.step-title{font-size:.92rem;line-height:1.25}
+.step-bar{grid-column:2/4;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.step-bar>i{display:block;height:100%;background:var(--accent)}
+.ia-flag{font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.ia-flag.sim{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.ia-flag.nao{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.ia-flag.red{background:var(--red-soft);border-color:transparent;color:var(--red)}
+.rail-legend{margin:14px 10px 0;font-size:.76rem;color:var(--muted);display:grid;gap:4px}
+.mobile-nav{display:none}
+
+main{min-width:0;position:relative;z-index:1}
+.rail{z-index:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.step-head{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;gap:8px;flex-wrap:wrap}
+.eyebrow .tag{color:var(--accent)}
+.lead{max-width:68ch;color:var(--muted);font-size:1.08rem}
+.ref{font-size:.82rem;color:var(--muted);max-width:75ch}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card h2{color:var(--accent);text-transform:uppercase;letter-spacing:.03em;font-size:1.08rem}
+.ai-head h2{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.sec-sub{color:var(--muted);font-size:.86rem;max-width:68ch}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.span-2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.flabel{font-family:var(--f-display);font-weight:600;font-size:.92rem;letter-spacing:.01em}
+.hint{font-size:.8rem;color:var(--muted);line-height:1.4}
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+textarea{resize:vertical;line-height:1.45}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=number]{font-family:var(--f-mono)}
+.prompt-box{font-family:var(--f-mono);font-size:.84rem}
+
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt-t{font-weight:600}
+.opt-d{font-size:.82rem;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;cursor:pointer;background:var(--bg)}
+.chk input{accent-color:var(--accent);margin:0}
+.chk:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;font-size:.88rem;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{font-family:var(--f-display);letter-spacing:.02em;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--surface-2);border-color:transparent}
+.btn-sm{padding:4px 9px;font-size:.8rem}
+.btn-danger:hover{border-color:var(--red);color:var(--red)}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.callout{border-radius:10px;padding:12px 14px;background:var(--surface-2);font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+.callout b{font-weight:600}
+.callout.red{background:var(--red-soft);color:var(--ink)}
+.callout.amber{background:var(--amber-soft)}
+.callout.green{background:var(--green-soft)}
+.callout.accent{background:var(--accent-soft)}
+.example-banner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:var(--amber-soft);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.88rem}
+
+/* Bases e motivos */
+.base-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.base-row .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.base-row input,.base-row textarea{background:var(--surface)}
+.list{display:flex;flex-direction:column;gap:10px}
+.motivo{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center}
+
+/* Fluxograma */
+.flow{display:grid;gap:10px}
+.flow-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.flow-stage{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 10px;display:flex;align-items:center}
+.fbox{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface);font-size:.86rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fbox.main{border-color:var(--accent)}
+.fbox.side{background:var(--bg);border-style:dashed}
+.fbox .n{font-family:var(--f-mono);font-weight:500;font-size:1rem;white-space:nowrap}
+.fbox.bad{border-color:var(--red);background:var(--red-soft)}
+.fbox small{display:block;color:var(--muted);font-size:.76rem}
+.empty-cell{visibility:hidden}
+
+/* Matriz */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:600;font-size:.78rem;white-space:nowrap;position:sticky;top:0}
+th .grp{display:block;font-weight:500;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.matrix td textarea{min-width:150px;font-size:.84rem;padding:6px 8px;background:var(--surface)}
+.matrix td:first-child textarea{min-width:170px}
+tr:last-child td{border-bottom:none}
+.tbl-plain td,.tbl-plain th{white-space:normal}
+.tbl-plain td:first-child{font-weight:600;white-space:nowrap}
+
+/* Registro de IA */
+.ai{border:1.5px solid var(--accent);border-radius:4px;background:var(--surface);overflow:hidden;margin-top:22px}
+.ai-head{background:var(--accent-soft);padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ai-head h2{font-size:1.08rem}
+.ai-head p{font-size:.84rem;color:var(--muted);max-width:64ch}
+.ai-body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn .opt{flex:1 1 200px}
+.uso{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.uso input,.uso select,.uso textarea{background:var(--surface)}
+.uso-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.uso-title{font-weight:600;font-size:.92rem}
+.sem{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.sem::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sem.verde{background:var(--green-soft);color:var(--green)}
+.sem.ambar{background:var(--amber-soft);color:var(--amber)}
+.sem.vermelho{background:var(--red-soft);color:var(--red)}
+.sem.none{background:var(--surface-2);color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.legend>div{border-radius:10px;padding:10px 12px;font-size:.82rem;display:flex;flex-direction:column;gap:4px}
+.legend .verde{background:var(--green-soft)}.legend .ambar{background:var(--amber-soft)}.legend .vermelho{background:var(--red-soft)}
+
+.guia{border-color:var(--line)}
+.guia-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:g}
+.guia-step{counter-increment:g;display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.guia-step::before{content:counter(g);position:absolute;left:16px;top:12px;font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1;color:var(--accent)}
+.guia-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.guia-step p{max-width:72ch;font-size:.92rem}
+.guia-prompt{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:10px 12px}
+.guia-lbl{font-family:var(--f-display);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.guia-prompt pre{margin:0;font-family:var(--f-mono);font-size:.8rem;white-space:pre-wrap;word-break:break-word;color:var(--ink);word-spacing:normal}
+.fonte{overflow-wrap:anywhere}
+.met{min-height:420px;line-height:1.6}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px dashed var(--line);border-radius:4px;background:var(--bg)}
+.kappa-grid{display:grid;grid-template-columns:110px repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;max-width:560px}
+.kh{font-family:var(--f-display);font-weight:600;font-size:.82rem;color:var(--accent);display:flex;align-items:center}
+.kcell{display:flex;flex-direction:column;gap:4px}
+.kappa-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kstat{border:1px solid var(--line);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.kstat b{font-size:1.25rem;font-weight:500}
+@media (max-width:640px){.kappa-res{grid-template-columns:repeat(2,minmax(0,1fr))}.kappa-grid{grid-template-columns:76px repeat(2,minmax(0,1fr))}}
+.btn-tool{border-color:var(--accent);color:var(--accent)}
+.btn-tool:hover{background:var(--accent);color:var(--accent-ink)}
+.guia-check{color:var(--muted)}
+.guia-check b{color:var(--ink)}
+.nao{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:3px}
+@media (max-width:640px){.guia-step{padding-left:16px;padding-top:40px}}
+.freq{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.freq span{font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--surface-2)}
+.tccm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tccm-card{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.tccm-card textarea{background:var(--surface)}
+.tccm-letter{font-family:var(--f-display);font-weight:700;font-size:1.6rem;color:var(--accent);line-height:1}
+
+.status-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.status-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:.86rem;text-decoration:none;color:var(--ink);background:var(--bg)}
+.status-item:hover{border-color:var(--accent)}
+.export-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.export{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.export p{font-size:.82rem;color:var(--muted);flex:1}
+.decl{font-family:var(--f-body);min-height:260px;background:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 12px;cursor:pointer;font-size:.84rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+.welcome{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.how{display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.how li{margin-bottom:6px}
+.how ol{margin:0;padding-left:1.2rem}
+.refs{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;padding-left:1.1rem;margin:0}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+.modal-back{position:fixed;inset:0;background:rgba(10,20,22,.45);display:grid;place-items:center;z-index:50;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.modal{background:var(--surface);border-radius:12px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal textarea{min-height:240px;font-family:var(--f-mono);font-size:.8rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.88rem;z-index:60;max-width:calc(100% - 32px)}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:16px 48px}
+  .rail{display:none}
+  .mobile-nav{display:flex;gap:8px;align-items:center}
+  .mobile-nav select{flex:1}
+  .welcome{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .grid-2,.grid-3,.base-row .grid-3,.tccm,.legend{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px}
+  .flow-row{grid-template-columns:minmax(0,1fr)}
+  .flow-row .empty-cell{display:none}
+  .base-row{grid-template-columns:minmax(0,1fr)}
+  .motivo{grid-template-columns:minmax(0,1fr) 90px auto}
+  .top-actions .btn span.lbl{display:none}
+}
+a.brand{text-decoration:none;color:inherit;border-radius:4px}
+a.brand:hover .brand-name{color:var(--accent)}
+body.is-home .shell{grid-template-columns:minmax(0,1fr);max-width:1000px}
+body.is-home .rail,body.is-home .mobile-nav{display:none!important}
+.home{display:flex;flex-direction:column;gap:22px}
+.home-hero{padding:30px 0 6px;display:flex;flex-direction:column;gap:14px}
+.home-hero h1{font-size:clamp(1.9rem,1.3rem + 2vw,2.8rem);max-width:22ch}
+.home-hero .lead{font-size:1.12rem;color:var(--ink);max-width:62ch}
+.home-hero .credit{color:var(--muted);font-size:.86rem;max-width:70ch}
+.home-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.home-cta .btn{padding:12px 18px}
+.home-continue{font-size:.86rem;color:var(--muted)}
+.home-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:how}
+.home-how li{counter-increment:how;border-top:3px solid var(--accent);padding-top:10px;font-size:.92rem}
+.home-how li::before{content:counter(how);display:block;font-family:var(--f-display);font-weight:700;font-size:1.5rem;color:var(--accent);line-height:1;margin-bottom:6px}
+.home-how b{display:block;font-family:var(--f-display);margin-bottom:2px}
+.home-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:0;padding:0;list-style:none}
+.home-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.home-steps .n{font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.home-steps b{display:block;font-family:var(--f-display);font-size:.96rem}
+.home-steps span.d{color:var(--muted);font-size:.86rem;line-height:1.45}
+.home-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.home-fields{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.home-fields li{background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.84rem}
+.home-final{text-align:left;display:flex;flex-direction:column;gap:12px;border-left:4px solid var(--accent)}
+@media (max-width:760px){.home-how,.home-steps,.home-two{grid-template-columns:minmax(0,1fr)}.home-hero{padding-top:12px}}
+@media (prefers-reduced-motion:no-preference){ .step-bar>i{transition:width .3s} }
+</style>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" title="Página inicial">
+      <div class="brand-mark" aria-hidden="true">RSL</div>
+      <div class="brand-txt">
+        <div class="brand-name">Trilha da Revisão Sistemática</div>
+        <div class="brand-proj" id="brand-proj">Projeto sem título</div>
+      </div>
+    </a>
+    <div class="save-status" id="save-status" role="status"><span class="dot"></span><span id="save-text">Os dados ficam só neste navegador</span></div>
+    <div class="top-actions">
+      <button class="btn btn-sm" data-action="export-json" title="Baixar backup do projeto (.json)">Backup <span class="lbl">(.json)</span></button>
+      <button class="btn btn-sm" data-action="importar" title="Abrir um backup salvo">Abrir backup</button>
+      <button class="btn btn-sm btn-ghost" data-action="novo">Novo projeto</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Etapas da revisão">
+    <p class="rail-label">Etapas</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="rail-legend">
+      <span><span class="ia-flag nao">IA: não</span> etapa sem uso de IA</span>
+      <span><span class="ia-flag sim">IA: sim</span> uso registrado</span>
+      <span><span class="ia-flag">IA: ?</span> ainda não respondido</span>
+    </div>
+  </nav>
+  <main id="main">
+    <div class="mobile-nav" style="margin-bottom:14px">
+      <label for="step-select" class="flabel">Etapa</label>
+      <select id="step-select"></select>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<input type="file" id="file-in" accept=".json,application/json" hidden>
+<input type="file" id="matrix-in" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<datalist id="tools">
+  <option value="ChatGPT"><option value="Claude"><option value="Gemini"><option value="Microsoft Copilot"><option value="Perplexity">
+  <option value="Elicit"><option value="Consensus"><option value="Scite Assistant"><option value="SciSpace"><option value="NotebookLM">
+  <option value="ResearchRabbit"><option value="Connected Papers"><option value="Rayyan (recursos de IA)"><option value="ASReview LAB">
+  <option value="DeepL"><option value="Grammarly"><option value="GitHub Copilot">
+</datalist>
+
+<script>
+(function(){
+"use strict";
+const KEY = "trilha-revisao:v1";
+const today = () => new Date().toISOString().slice(0,10);
+
+/* ---------- Conteúdo de referência ---------- */
+const STEPS = [
+  {id:"inicio", title:"Projeto", fase:"planejamento da revisão", faseEn:"review planning",
+    spar:"Antes do protocolo", prisma:"Planejamento"},
+  {id:"pergunta", title:"Pergunta de pesquisa", fase:"formulação da pergunta de pesquisa", faseEn:"formulation of the research question",
+    spar:"Assembling · Identificação", prisma:"Introdução · itens 3–4"},
+  {id:"protocolo", title:"Protocolo", fase:"definição do protocolo", faseEn:"protocol design",
+    spar:"Os 3 estágios e 6 subestágios", prisma:"Outras informações · item 24"},
+  {id:"busca", title:"Busca", fase:"busca da literatura", faseEn:"literature search",
+    spar:"Assembling · Aquisição", prisma:"Métodos · itens 6–7"},
+  {id:"selecao", title:"Seleção", fase:"seleção dos estudos", faseEn:"study selection",
+    spar:"Arranging · Purificação", prisma:"Métodos · itens 5 e 8 · Resultados · item 16"},
+  {id:"bibliometria", title:"Análise bibliométrica", fase:"análise bibliométrica", faseEn:"bibliometric analysis",
+    spar:"Assessing · Avaliação", prisma:"Métodos · item 13"},
+  {id:"lexicometria", title:"Análise lexicométrica", fase:"análise lexicométrica", faseEn:"lexicometric analysis",
+    spar:"Assessing · Avaliação", prisma:"Métodos · item 13"},
+  {id:"codificacao", title:"Codificação e síntese", fase:"codificação e síntese dos estudos", faseEn:"coding and synthesis of studies",
+    spar:"Arranging · Organização + Assessing · Avaliação", prisma:"Métodos · itens 9–10 e 13"},
+  {id:"agenda", title:"Agenda de pesquisa", fase:"proposição da agenda de pesquisa", faseEn:"development of the research agenda",
+    spar:"Assessing · Avaliação (agenda)", prisma:"Discussão · item 23"},
+  {id:"relatorio", title:"Relatório e declaração", fase:"redação e revisão do relatório", faseEn:"writing and editing of the manuscript",
+    spar:"Assessing · Relato", prisma:"Itens 1–2 e 23–27"}
+];
+
+const QFW = {
+  CIMO:{ref:"Denyer, Tranfield e van Aken (2008)", desc:"Para perguntas sobre como e por que uma prática gera um resultado em determinado contexto. Muito usado em gestão.",
+    campos:[
+      {k:"C", label:"Contexto (C)", hint:"Onde e com quem o fenômeno acontece: setor, tipo de organização, país, público.", ex:"Consumidores da geração Z em redes sociais"},
+      {k:"I", label:"Intervenção (I)", hint:"A prática, ação ou fenômeno cujo efeito você quer entender.", ex:"Endosso de produtos por influenciadores virtuais"},
+      {k:"M", label:"Mecanismo (M)", hint:"O processo que explica por que a intervenção leva ao resultado.", ex:"Credibilidade percebida e relação parassocial"},
+      {k:"O", label:"Outcome, ou resultado (O)", hint:"O efeito observado ou esperado.", ex:"Intenção de compra e engajamento com a marca"}]},
+  SPICE:{ref:"Booth (2006)", desc:"Para perguntas que avaliam um serviço, política ou prática a partir de uma perspectiva específica, com ou sem comparação.",
+    campos:[
+      {k:"S", label:"Setting, ou cenário (S)", hint:"Onde: ambiente, setor, país.", ex:"Varejo de moda on-line no Brasil"},
+      {k:"P", label:"Perspective, ou perspectiva (P)", hint:"Do ponto de vista de quem: consumidores, gestores, funcionários.", ex:"Gestores de marketing de pequenas empresas"},
+      {k:"I", label:"Intervention, ou intervenção (I)", hint:"A prática, ferramenta ou fenômeno de interesse.", ex:"Uso de IA generativa na criação de conteúdo"},
+      {k:"C", label:"Comparison, ou comparação (C)", hint:"A alternativa de referência. Pode ficar em branco se não houver.", ex:"Conteúdo produzido só por equipes humanas"},
+      {k:"E", label:"Evaluation, ou avaliação (E)", hint:"Como o resultado é medido ou julgado.", ex:"Desempenho das campanhas e autenticidade percebida"}]}
+};
+
+QFW.NENHUM = {ref:"", desc:"Escreva a pergunta livremente, sem decompor em elementos.", campos:[]};
+const fwLabel = () => state.pergunta.fw === "NENHUM" ? "sem framework" : state.pergunta.fw;
+const CFW = {
+  IMO:{nome:"IMO", ref:"Ilgen et al. (2005)", desc:"Input, mediador e outcome. Mapeia o que entra, o que transmite o efeito e o que resulta.",
+    dims:[{k:"imo_i",label:"Input"},{k:"imo_m",label:"Mediadores (e moderadores)"},{k:"imo_o",label:"Outcomes"}]},
+  ADO:{nome:"ADO", ref:"Paul e Benito (2018)", desc:"Antecedentes, decisões e resultados. Útil quando o foco é a decisão de um ator (empresa, consumidor).",
+    dims:[{k:"ado_a",label:"Antecedentes"},{k:"ado_d",label:"Decisões"},{k:"ado_o",label:"Resultados"}]},
+  "6W":{nome:"6W", ref:"Callahan (2014)", desc:"Quem, quando, onde, como, o quê e por quê. Callahan propôs os 6W para relatar a revisão; aqui eles também descrevem cada estudo.",
+    dims:[{k:"w_quem",label:"Quem"},{k:"w_quando",label:"Quando"},{k:"w_onde",label:"Onde"},{k:"w_como",label:"Como"},{k:"w_oque",label:"O quê"},{k:"w_porque",label:"Por quê"}]}
+};
+
+const FINS = [
+  {k:"linguagem", cor:"verde", pt:"Revisão de linguagem, gramática ou estilo do próprio texto", en:"language, grammar or style editing of the authors' own text"},
+  {k:"traducao", cor:"verde", pt:"Tradução de termos, strings ou trechos", en:"translation of terms, search strings or passages"},
+  {k:"palavras", cor:"verde", pt:"Sugestão de sinônimos e palavras-chave para a busca", en:"suggestion of synonyms and keywords for the search"},
+  {k:"codigo", cor:"verde", pt:"Ajuda com código ou sintaxe de software (R, Python, Bibliometrix)", en:"help with code or software syntax (R, Python, Bibliometrix)"},
+  {k:"brainstorm", cor:"verde", pt:"Exploração inicial do tema", en:"initial exploration of the topic"},
+  {k:"criterios", cor:"verde", pt:"Operacionalização de critérios de elegibilidade", en:"operationalisation of eligibility criteria"},
+  {k:"checklist", cor:"verde", pt:"Organização do checklist do protocolo", en:"organisation of the protocol checklist"},
+  {k:"string", cor:"ambar", pt:"Construção ou refinamento da string de busca", en:"building or refining the search string"},
+  {k:"busca", cor:"ambar", pt:"Busca de literatura em ferramenta com IA (Elicit, Consensus, Scite etc.)", en:"literature search in an AI-based tool"},
+  {k:"triagem", cor:"ambar", pt:"Triagem de títulos e resumos assistida por IA", en:"AI-assisted title and abstract screening"},
+  {k:"duplicados", cor:"ambar", pt:"Remoção de duplicados ou exclusão automática de registros", en:"removal of duplicates or automated exclusion of records"},
+  {k:"extracao", cor:"ambar", pt:"Extração de dados dos estudos", en:"data extraction from the included studies"},
+  {k:"resumo", cor:"ambar", pt:"Resumo de artigos", en:"summarisation of articles"},
+  {k:"codificacao", cor:"ambar", pt:"Codificação ou categorização de estudos", en:"coding or categorisation of studies"},
+  {k:"interpretacao", cor:"ambar", pt:"Interpretação de clusters, classes ou resultados", en:"interpretation of clusters, classes or results"},
+  {k:"redacao", cor:"ambar", pt:"Rascunho de trechos do texto", en:"drafting of text passages"},
+  {k:"conferencia", cor:"ambar", pt:"Conferência da coerência entre texto e dados", en:"checking consistency between text and data"},
+  {k:"agenda", cor:"ambar", pt:"Sugestão de lacunas e agenda de pesquisa", en:"suggestion of gaps and research agenda"},
+  {k:"iap", cor:"ambar", pt:"Modelo preditivo treinado com os dados (classificação, priorização, agrupamento ou tópicos)", en:"predictive model trained on the review data (classification, prioritisation, clustering or topic modelling)"},
+  {k:"referencias", cor:"vermelho", pt:"Geração de referências ou citações sem conferência na fonte", en:"generation of references or citations without checking the source"},
+  {k:"resultados", cor:"vermelho", pt:"Produção de dados ou resultados sem base nos estudos analisados", en:"production of data or results not grounded in the reviewed studies"},
+  {k:"decisao", cor:"vermelho", pt:"Decisão final de inclusão ou exclusão tomada só pela IA", en:"final inclusion or exclusion decisions made by AI alone"},
+  {k:"imagens", cor:"vermelho", pt:"Geração de figuras ou imagens para publicação", en:"generation of figures or images for publication"},
+  {k:"autoria", cor:"vermelho", pt:"Atribuição de autoria ou coautoria à IA", en:"attribution of authorship to AI"},
+  {k:"verifIA", cor:"vermelho", pt:"Verificação ou validação final delegada à IA", en:"final verification or validation delegated to AI"},
+  {k:"sigilo", cor:"vermelho", pt:"Inserção de conteúdo sigiloso, confidencial ou de acesso restrito", en:"input of confidential or restricted content"},
+  {k:"parecer", cor:"vermelho", pt:"Envio de projeto ou documento de terceiros em avaliação, inclusive para checar plágio", en:"submission of third-party documents under review, including for plagiarism checks"},
+  {k:"outra", cor:"", pt:"Outra finalidade (descreva e classifique)", en:"other purpose"}
+];
+const SEM_FONTE = `<p class="hint fonte">Fontes: <a href="https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers" target="_blank" rel="noopener">https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers</a><br>Portaria CNPq nº 3.004, de 16 de novembro de 2026 (DOU, 18/11/2026, Edição 217-A, Seção 1 - Extra A, p. 1).</p>`;
+const SEM = {
+  verde:{label:"Verde", desc:"Uso de apoio, de baixo risco. Mesmo assim, declare ferramenta, versão, fase e finalidade: a Portaria CNPq exige declarar todo uso de IA generativa."},
+  ambar:{label:"Âmbar", desc:"Uso substantivo. Exige verificação feita por pessoas, documentada, e declaração detalhada. A verificação não pode ser delegada a outra IA."},
+  vermelho:{label:"Vermelho", desc:"Uso vedado pela Portaria CNPq ou não aceito pela maioria das políticas editoriais e de fomento. Revise antes de seguir."}
+};
+const DADOS = [
+  {k:"publico", pt:"Apenas meu texto ou informações públicas"},
+  {k:"metadados", pt:"Metadados e resumos já publicados"},
+  {k:"integral", pt:"Texto completo de artigos", warn:"amber", msg:"Confira a licença dos artigos e se a ferramenta usa o que você envia para treinar modelos."},
+  {k:"proprios", pt:"Dados próprios ainda não publicados", warn:"amber", msg:"Prefira ferramentas com contrato institucional ou que não retenham os dados."},
+  {k:"sensiveis", pt:"Dados pessoais ou pessoais sensíveis", warn:"red", msg:"LGPD (Portaria CNPq 3.004/2026, art. 5º): antes de usar a IA, avalie anonimizar os dados ou adotar outras salvaguardas. Vale também para ferramentas locais. Descreva a salvaguarda abaixo."},
+  {k:"sigilosos", pt:"Conteúdo sigiloso, confidencial ou de terceiros em avaliação", warn:"red", msg:"Vedado pela Portaria CNPq 3.004/2026 (art. 7º). Pareceristas não podem enviar projetos ou documentos de terceiros à IA, nem para checar plágio (art. 8º)."}
+];
+const TIPOIA = [
+  {k:"IAG", pt:"IA generativa (IAG): gera texto, código, imagem"},
+  {k:"IAP", pt:"IA preditiva (IAP): classifica, agrupa, prioriza, prevê"}
+];
+const PLANO = [
+  {k:"gratuito", pt:"Plano gratuito"},
+  {k:"pago", pt:"Plano pago individual"},
+  {k:"institucional", pt:"Licença institucional"},
+  {k:"local", pt:"Executada localmente (no próprio computador ou servidor)"}
+];
+const SAIDA = [
+  {k:"descartada", pt:"Descartada após análise", en:"the output was reviewed and discarded"},
+  {k:"parcial", pt:"Incorporada em parte, após revisão", en:"the output was partially used after review by the authors"},
+  {k:"integral", pt:"Incorporada após revisão e edição", en:"the output was used after review and editing by the authors"}
+];
+
+/* ---------- Estado ---------- */
+function blank(){
+  return {
+    version:1, exemplo:false, criado:today(),
+    meta:{titulo:"", autores:"", area:"", inicio:"", objetivo:"", responsavelIA:""},
+    pergunta:{fw:"CIMO", campos:{}, texto:"", objetivos:"", conceitos:""},
+    protocolo:{tipo:"SPAR", registro:"", registroId:"", justificativa:"", dominio:"", tipoFonte:"", qualidadeFonte:"", equipe:""},
+    busca:{bases:[{nome:"Scopus",string:"",campos:"TITLE-ABS-KEY",data:"",n:""},{nome:"Web of Science",string:"",campos:"Topic (TS)",data:"",n:""}],
+      periodo:"", idiomas:"", tipos:"", complementar:""},
+    selecao:{inclusao:"", exclusao:"", n:{dup:"",auto:"",outros:"",excTriagem:"",naoRec:"",complementar:""},
+      motivos:[{motivo:"",n:""}], revisores:"", concordancia:"", ferramenta:"", kappa:{a:"",b:"",c:"",d:""}},
+    bibliometria:{faz:"sim", justificativa:"", fonte:"", software:[], desempenho:[], mapeamento:[], parametros:"", clusters:"", achados:""},
+    lexicometria:{faz:"sim", justificativa:"", corpus:"", ntextos:"", pre:"", software:[], tecnicas:[], classes:"", interpretacao:""},
+    codificacao:{fws:["IMO"], colunas:"Achados principais", codebook:"", matriz:[{}], sintese:{}},
+    agenda:{T:{atual:"",futuro:""}, C:{atual:"",futuro:""}, Ca:{atual:"",futuro:""}, M:{atual:"",futuro:""}, lacunas:""},
+    relatorio:{lang:"pt", promptsOnde:"suplementar", limitacoes:"", apoio:"", declaracao:"", metLang:"pt", metodologia:""},
+    ia:{}
+  };
+}
+function merge(base, src){
+  if (Array.isArray(base)) return Array.isArray(src) ? src : base;
+  if (base && typeof base === "object"){
+    const out = {...base};
+    if (src && typeof src === "object") for (const k of Object.keys(src)) out[k] = (k in base) ? merge(base[k], src[k]) : src[k];
+    return out;
+  }
+  return src === undefined ? base : src;
+}
+let state = blank();
+
+let saveOk = null;
+try { const raw = localStorage.getItem(KEY); if (raw) state = merge(blank(), JSON.parse(raw)); } catch(e){ saveOk = false; }
+
+/* ---------- Utilidades ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getP = (path, obj=state) => path.split(".").reduce((o,k) => o == null ? undefined : o[k], obj);
+function setP(path, val){
+  const ks = path.split("."); let o = state;
+  for (let i=0;i<ks.length-1;i++){ const k=ks[i]; if (o[k]==null || typeof o[k] !== "object") o[k] = /^\d+$/.test(ks[i+1]) ? [] : {}; o = o[k]; }
+  o[ks[ks.length-1]] = val;
+}
+const num = v => { const x = parseInt(v,10); return isNaN(x) ? 0 : x; };
+const filled = v => Array.isArray(v) ? v.length>0 : String(v ?? "").trim() !== "";
+const fmtDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d||"") ? d.split("-").reverse().join("/") : (d||"");
+const fin = k => FINS.find(f => f.k === k);
+const idOf = p => "f-" + p.replace(/\./g,"-");
+
+let saveTimer;
+function touch(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); saveOk = true; } catch(e){ saveOk = false; }
+    showSave();
+  }, 350);
+}
+function showSave(){
+  const box = $("#save-status"), t = $("#save-text");
+  if (saveOk === false){ box.classList.add("warn"); t.textContent = "Este navegador não permite salvar. Baixe o backup ao terminar."; }
+  else if (saveOk){ box.classList.remove("warn"); const h = new Date(); t.textContent = "Salvo neste navegador às " + h.toTimeString().slice(0,5); }
+  $("#brand-proj").textContent = (state.exemplo ? "Exemplo: " : "") + (state.meta.titulo || "Projeto sem título");
+}
+
+/* ---------- Campos ---------- */
+function fText(path, label, o={}){
+  const id = idOf(path), v = getP(path) ?? "";
+  const live = o.live ? ` data-live="${o.live}"` : "";
+  const ctl = o.area
+    ? `<textarea id="${id}" data-path="${path}" rows="${o.rows||3}" placeholder="${esc(o.ph||"")}" class="${o.mono?"prompt-box":""}"${live}>${esc(v)}</textarea>`
+    : `<input id="${id}" type="${o.type||"text"}" data-path="${path}" value="${esc(v)}" placeholder="${esc(o.ph||"")}"${o.type==="number"?' min="0" inputmode="numeric"':""}${o.list?` list="${o.list}"`:""}${live}>`;
+  return `<div class="field ${o.cls||""}"><label for="${id}">${esc(label)}</label>${o.hint?`<p class="hint">${esc(o.hint)}</p>`:""}${ctl}</div>`;
+}
+function fSelect(path, label, options, o={}){
+  const id = idOf(path), v = getP(path) ?? "";
+  const opts = options.map(x => `<option value="${esc(x.k)}"${x.k===v?" selected":""}>${esc(x.pt)}</option>`).join("");
+  return `<div class="field ${o.cls||""}"><label for="${id}">${esc(label)}</label>${o.hint?`<p class="hint">${esc(o.hint)}</p>`:""}<select id="${id}" data-path="${path}"${o.rerender?" data-rerender":""}><option value="">Selecione…</option>${opts}</select></div>`;
+}
+function fChecks(path, label, options, hint){
+  const v = getP(path) || [];
+  return `<div class="field"><span class="flabel">${esc(label)}</span>${hint?`<p class="hint">${esc(hint)}</p>`:""}<div class="checks">${
+    options.map(x => `<label class="chk"><input type="checkbox" data-path="${path}" value="${esc(x)}"${v.includes(x)?" checked":""}>${esc(x)}</label>`).join("")}</div></div>`;
+}
+function fRadio(path, options, cls="choice"){
+  const v = getP(path) ?? "";
+  return `<div class="${cls}" role="radiogroup">${options.map(x =>
+    `<label class="opt"><input type="radio" name="${idOf(path)}" data-path="${path}" value="${esc(x.v)}"${x.v===v?" checked":""} data-rerender><span class="opt-t">${esc(x.t)}</span>${x.d?`<span class="opt-d">${esc(x.d)}</span>`:""}</label>`).join("")}</div>`;
+}
+const section = (title, sub, body, extra="") => `<section class="card stack"><div><div class="sec-title"><h2>${title}</h2>${extra}</div>${sub?`<p class="sec-sub">${sub}</p>`:""}</div>${body}</section>`;
+
+/* ---------- Cálculos ---------- */
+function flow(){
+  const n = state.selecao.n;
+  const bases = state.busca.bases.map(b => ({nome:b.nome||"Base sem nome", n:num(b.n)}));
+  const ident = bases.reduce((a,b)=>a+b.n,0);
+  const dup=num(n.dup), auto=num(n.auto), outros=num(n.outros);
+  const triados = ident - dup - auto - outros;
+  const excT = num(n.excTriagem);
+  const buscados = triados - excT;
+  const naoRec = num(n.naoRec);
+  const avaliados = buscados - naoRec;
+  const motivos = state.selecao.motivos.filter(m => filled(m.motivo) || num(m.n));
+  const excE = motivos.reduce((a,m)=>a+num(m.n),0);
+  const incl = avaliados - excE;
+  const compl = num(n.complementar);
+  return {bases, ident, dup, auto, outros, triados, excT, buscados, naoRec, avaliados, motivos, excE, incl, compl, total: incl + compl};
+}
+function aiUses(){
+  const out = [];
+  for (const s of STEPS){ const b = state.ia[s.id]; if (b && b.usou === "sim") (b.usos||[]).forEach((u,i) => out.push({...u, step:s, idx:i})); }
+  return out;
+}
+function progress(id){
+  const s = state; let keys = [];
+  switch(id){
+    case "inicio": keys=[s.meta.titulo,s.meta.autores,s.meta.area,s.meta.objetivo]; break;
+    case "pergunta": keys = s.pergunta.fw==="NENHUM" ? [s.pergunta.texto, s.pergunta.conceitos] : [...QFW[s.pergunta.fw].campos.map(c=>s.pergunta.campos[c.k]), s.pergunta.texto];
+      if (s.pergunta.fw==="SPICE") keys = keys.filter((v,i)=> i!==3 || filled(v)); break;
+    case "protocolo": keys=[s.protocolo.tipo,s.protocolo.dominio,s.protocolo.tipoFonte,s.protocolo.qualidadeFonte,s.protocolo.registro]; break;
+    case "busca": keys=[...s.busca.bases.map(b=>b.string), ...s.busca.bases.map(b=>b.n), s.busca.periodo, s.busca.tipos]; break;
+    case "selecao": keys=[s.selecao.inclusao,s.selecao.exclusao,s.selecao.n.excTriagem,s.selecao.motivos[0]?.motivo,s.selecao.revisores]; break;
+    case "bibliometria": keys = s.bibliometria.faz==="nao" ? [s.bibliometria.faz] : [s.bibliometria.software,s.bibliometria.desempenho,s.bibliometria.mapeamento,s.bibliometria.achados]; break;
+    case "lexicometria": keys = s.lexicometria.faz==="nao" ? [s.lexicometria.faz] : [s.lexicometria.corpus,s.lexicometria.software,s.lexicometria.tecnicas,s.lexicometria.classes]; break;
+    case "codificacao": keys=["x",s.codificacao.codebook,(s.codificacao.matriz||[]).some(r=>filled(r.estudo))?"x":""]; break;
+    case "agenda": keys=["T","C","Ca","M"].map(k=>s.agenda[k].futuro); break;
+    case "relatorio": keys=[s.relatorio.limitacoes, s.relatorio.apoio]; break;
+  }
+  const ia = state.ia[id]?.usou;
+  keys.push(ia || "");
+  const f = keys.filter(filled).length;
+  return keys.length ? f/keys.length : 0;
+}
+
+/* ---------- Bloco de registro de IA ---------- */
+function aiBlock(id){
+  const s = STEPS.find(x=>x.id===id);
+  const b = state.ia[id] || {};
+  const base = `ia.${id}`;
+  let usos = "";
+  if (b.usou === "sim"){
+    usos = (b.usos||[]).map((u,i) => {
+      const p = `${base}.usos.${i}`;
+      const cor = u.cor || "";
+      const d = DADOS.find(x=>x.k===u.dados);
+      const finOpts = ["verde","ambar","vermelho"].map(c =>
+        `<optgroup label="${SEM[c].label}">${FINS.filter(f=>f.cor===c).map(f=>`<option value="${f.k}"${u.fin===f.k?" selected":""}>${esc(f.pt)}</option>`).join("")}</optgroup>`).join("")
+        + `<option value="outra"${u.fin==="outra"?" selected":""}>Outra finalidade (descreva e classifique)</option>`;
+      return `<div class="uso">
+        <div class="uso-head"><span class="uso-title">Uso ${i+1}${u.ferramenta?": "+esc(u.ferramenta):""}</span>
+          <span class="row-actions"><span class="sem ${cor||"none"}">${cor?SEM[cor].label:"Sem classificação"}</span>
+          <button class="btn btn-sm btn-ghost btn-danger" data-action="del-uso" data-step="${id}" data-i="${i}">Remover</button></span></div>
+        <div class="grid-2">
+          ${fSelect(p+".tipo","Tipo de IA",TIPOIA,{rerender:true})}
+          ${fSelect(p+".plano","Plano ou forma de acesso",PLANO,{rerender:true})}
+        </div>
+        ${u.tipo==="IAP"?`<p class="hint">IA preditiva deve ser declarada formalmente quando houver treinamento de modelo, como no ASReview, que aprende com suas decisões, ou em classificadores e modelos de tópicos ajustados aos seus dados (Portaria CNPq 3.004/2026, art. 9º).</p>`:""}
+        ${u.plano==="gratuito"&&["integral","proprios","sensiveis","sigilosos"].includes(u.dados)?`<div class="callout amber">Planos gratuitos podem usar o que você insere para treinar modelos, o que compromete a confidencialidade (Portaria CNPq 3.004/2026, art. 6º, § 2º). Prefira licença institucional ou ferramenta que não retenha dados.</div>`:""}
+        <div class="grid-3">
+          ${fText(p+".ferramenta","Ferramenta",{list:"tools",ph:"Ex.: ChatGPT, Elicit"})}
+          ${fText(p+".versao","Versão ou modelo",{ph:"Ex.: modelo e plano usados", hint:""})}
+          ${fText(p+".data","Data do uso",{type:"date"})}
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="${idOf(p+".fin")}">Finalidade</label>
+            <select id="${idOf(p+".fin")}" data-path="${p}.fin" data-rerender><option value="">Selecione…</option>${finOpts}</select></div>
+          <div class="field"><label for="${idOf(p+".cor")}">Classificação no semáforo</label>
+            <select id="${idOf(p+".cor")}" data-path="${p}.cor" data-rerender><option value="">Selecione…</option>
+            ${["verde","ambar","vermelho"].map(c=>`<option value="${c}"${cor===c?" selected":""}>${SEM[c].label}</option>`).join("")}</select></div>
+        </div>
+        ${cor?`<p class="hint">${SEM[cor].label}: ${SEM[cor].desc}</p>`:""}
+        ${SEM_FONTE}
+        ${cor==="vermelho"?`<div class="callout red"><b>Atenção.</b> Este uso costuma ser vetado por revistas e agências de fomento. Reveja o procedimento ou converse com a orientação antes de seguir.</div>`:""}
+        ${fText(p+".descr","O que a IA fez e qual foi a extensão da contribuição",{area:true,rows:2,ph:"Ex.: sugeriu 14 sinônimos; usamos 6 deles na string final."})}
+        ${fText(p+".prompt","Prompt usado (resumido ou completo)",{area:true,rows:3,mono:true,ph:"Cole aqui o prompt principal. Se houve vários, resuma a sequência."})}
+        <div class="grid-2">
+          ${fSelect(p+".saida","Como o resultado foi usado",SAIDA)}
+          ${fSelect(p+".dados","O que foi inserido na ferramenta",DADOS,{rerender:true})}
+        </div>
+        ${d&&d.warn?`<div class="callout ${d.warn}">${esc(d.msg)}</div>`:""}
+        ${u.dados==="sensiveis"?fText(p+".salvaguarda","Salvaguardas adotadas",{ph:"Ex.: nomes e e-mails removidos; respostas anonimizadas antes do envio."}):""}
+        ${fText(p+".verif","Como o resultado foi verificado por uma pessoa",{area:true,rows:2,ph:"Ex.: dois autores conferiram cada termo na base; amostra de 10% revisada manualmente; kappa = 0,82; checamos vieses na seleção.",hint:"A verificação é feita por pessoas e não pode ser delegada a outra IA. Quando possível, cheque também vieses (Portaria CNPq 3.004/2026, art. 6º)."})}
+        ${fText(p+".resp","Responsável pelo uso e pela verificação",{ph:"Nome ou iniciais"})}
+      </div>`;}).join("") +
+      `<div><button class="btn" data-action="add-uso" data-step="${id}">+ Registrar outro uso nesta etapa</button></div>`;
+  }
+  return `<section class="ai" aria-labelledby="ai-h-${id}">
+    <div class="ai-head"><div><h2 id="ai-h-${id}">Registro de uso de IA nesta etapa</h2>
+      <p>Fase: ${esc(s.fase)}. Os campos seguem a Portaria CNPq nº 3.004/2026 (ferramenta, versão, fase e finalidade, tipo de IA e dados pessoais) e as orientações da Springer Nature (datas, prompts e extensão da contribuição). Declare todo uso de IA generativa, inclusive os de cor verde.</p></div></div>
+    <div class="ai-body">
+      <span class="flabel">Houve uso de inteligência artificial nesta etapa?</span>
+      ${fRadio(base+".usou",[{v:"nao",t:"Não houve uso de IA",d:"Fica registrado que a etapa foi feita sem IA."},{v:"sim",t:"Sim, houve uso de IA",d:"Registre cada uso com ferramenta, data, finalidade e verificação."}],"yn")}
+      ${usos}
+    </div></section>`;
+}
+
+/* ---------- Guia de uso ético da IA por etapa ---------- */
+const GUIA = {
+  inicio:{passos:[
+    {t:"Mapear conceitos e termos do tema", fin:"brainstorm",
+     links:[["ChatGPT","https://chatgpt.com/"],["Claude","https://claude.ai/"],["Gemini","https://gemini.google.com/"]],
+     d:"Use a IA para ter um primeiro mapa de conceitos, sinônimos e debates. É um ponto de partida, não uma fonte.",
+     p:"Sou pesquisador(a) em administração e marketing e vou fazer uma revisão sistemática sobre [tema]. Liste os principais conceitos, termos sinônimos em inglês e português e os debates centrais do campo. Não cite artigos nem autores: quero apenas um mapa de termos para orientar minha leitura.",
+     c:"Confirme cada conceito em livros de referência ou revisões publicadas antes de usá-lo."},
+    {t:"Verificar se já existe revisão sobre o tema", fin:"busca",
+     links:[["Elicit","https://elicit.com/"],["Consensus","https://consensus.app/"],["Scite","https://scite.ai/"]],
+     d:"Prefira ferramentas ligadas a bases bibliográficas (Elicit, Consensus, Scite). Chatbots genéricos inventam referências.",
+     p:"Existem revisões sistemáticas, bibliométricas ou de escopo publicadas sobre [tema] nos últimos 5 anos? Liste título, periódico, ano e DOI de cada uma.",
+     c:"Abra cada DOI e confirme que o artigo existe e trata do tema. Descarte o que não for localizado."}],
+   nao:["Decidir o tema e a relevância da revisão.","Usar referências sugeridas pela IA sem abri-las na fonte."]},
+  pergunta:{passos:[
+    {t:"Decompor a pergunta em elementos", fin:"brainstorm",
+     d:"Peça que a IA aponte elementos vagos ou ausentes. Ela comenta; você reescreve.",
+     p:"Minha pergunta inicial de revisão é: {pergunta}\nDecomponha-a nos elementos do {fwq} ({fwq_lista}). Para cada elemento, diga se está claro, vago ou ausente e por quê. Não reescreva a pergunta.",
+     pNone:"Minha pergunta inicial de revisão é: {pergunta}\nIdentifique os conceitos centrais, os termos vagos e o que está implícito (contexto, população, resultado esperado). Diga se algum framework, como CIMO ou SPICE, ajudaria a deixá-la mais precisa. Não reescreva a pergunta.",
+     c:"Verifique se cada elemento tem respaldo na literatura que você já conhece."},
+    {t:"Testar o escopo", fin:"brainstorm",
+     d:"Compare versões mais amplas e mais estreitas para calibrar o volume esperado de estudos.",
+     p:"Considerando a pergunta {pergunta}, proponha uma versão mais ampla e uma mais estreita. Para cada uma, aponte vantagens, riscos e o efeito provável no número de estudos encontrados.",
+     c:"Teste o escopo com uma busca rápida na base. O volume real vem da base, não da IA."}],
+   nao:["Definir a pergunta final e o recorte da revisão."]},
+  protocolo:{passos:[
+    {t:"Montar o checklist de decisões do protocolo", fin:"checklist",
+     d:"A IA ajuda a organizar o que precisa ser decidido em cada subestágio.",
+     p:"Com base no protocolo {protocolo}, monte um checklist das decisões que preciso tomar e registrar em cada estágio para a pergunta: {pergunta}. Não preencha as decisões, apenas liste-as.",
+     c:"Compare o checklist com o artigo original do protocolo (Paul et al., 2021, ou o checklist oficial do PRISMA 2020)."},
+    {t:"Revisar a redação do protocolo", fin:"linguagem",
+     d:"Revisão de clareza e gramática do texto que você escreveu.",
+     p:"Revise a clareza e a gramática do protocolo abaixo sem alterar decisões, critérios ou números. Liste cada alteração feita.\n\n[cole o texto]",
+     c:"Leia a versão final e confira se nenhuma decisão mudou."}],
+   nao:["Escolher o protocolo, os critérios de qualidade das fontes e o registro."]},
+  busca:{passos:[
+    {t:"Gerar sinônimos e termos para cada elemento", fin:"palavras",
+     d:"Transforme os elementos da pergunta em blocos de termos.",
+     p:"Para os elementos abaixo, liste sinônimos, variações de grafia, termos no singular e plural e expressões em inglês usadas em títulos e resumos de artigos de administração e marketing. Organize em uma tabela com uma coluna por elemento.\n\n{elementos}",
+     c:"Teste cada termo na base. Mantenha só os que trazem registros pertinentes."},
+    {t:"Montar a string de busca para cada base", fin:"string",
+     d:"Peça uma string por base, porque a sintaxe muda entre Scopus, Web of Science e outras.",
+     p:"Monte uma string de busca para a {base} com os blocos de termos abaixo. Use OR dentro de cada bloco e AND entre os blocos, truncamento com * e aspas para expressões. Use a sintaxe de campo da base (Scopus: TITLE-ABS-KEY; Web of Science: TS=). Explique cada escolha.\n\n[cole a tabela de termos revisada]",
+     c:"Rode a string na própria base, confira parênteses e operadores e registre a versão final exatamente como foi executada, com a data."},
+    {t:"Calibrar com artigos de controle", fin:"string",
+     d:"Separe de 3 a 5 artigos que precisam aparecer. Se algum não aparecer, peça ajustes.",
+     p:"Minha string retornou [N] registros na {base} e não recuperou o artigo “[título]”, cujo resumo é: [resumo]. Sugira ajustes na string e explique o efeito provável de cada um.",
+     c:"Refaça a busca e registre quantos artigos de controle foram recuperados."}],
+   nao:["Usar o chatbot como base de dados. A busca é feita na Scopus, na Web of Science ou em outra base.","Registrar números de registros informados pela IA. Os números vêm da base."]},
+  selecao:{passos:[
+    {t:"Transformar critérios em regras de decisão", fin:"criterios",
+     d:"Critérios bem operacionalizados aumentam a concordância entre revisores.",
+     p:"Transforme estes critérios em regras de decisão objetivas, com dois exemplos de casos-limite para cada uma.\nInclusão:\n{inclusao}\nExclusão:\n{exclusao}",
+     c:"Teste as regras em 20 registros com dois revisores e ajuste o que gerar dúvida."},
+    {t:"Triagem assistida de títulos e resumos", fin:"triagem",
+     d:"Use a IA para priorizar ou sugerir decisões, como faz o ASReview ou o Rayyan. Envie só metadados e resumos. O ASReview treina um modelo com suas decisões: registre como IA preditiva (IAP).",
+     p:"Você é revisor(a) de uma revisão sistemática. Para cada registro abaixo, classifique como INCLUIR, EXCLUIR ou DÚVIDA segundo os critérios. Justifique em uma frase citando o trecho do resumo. Responda em tabela: ID | decisão | justificativa.\nCritérios de inclusão:\n{inclusao}\nCritérios de exclusão:\n{exclusao}\n\n[cole ID, título e resumo dos registros]",
+     c:"Revise todas as sugestões, ou uma amostra definida no protocolo. Calcule a concordância entre humano e IA e registre como as divergências foram resolvidas."}],
+   nao:["Deixar a decisão final de inclusão ou exclusão só com a IA (vermelho).","Enviar textos completos sem verificar a licença dos artigos.","Verificar as decisões da IA com outra IA. A conferência é humana."]},
+  bibliometria:{passos:[
+    {t:"Harmonizar sinônimos de palavras-chave", fin:"palavras",
+     d:"Na primeira rodada, o script gera keywords_frequencias.csv e um prompt pronto, PROMPT_para_gerar_sinonimos.txt. A IA sugere grupos de sinônimos, e você revisa antes de rodar a segunda rodada.",
+     p:"[Cole aqui o conteúdo do arquivo PROMPT_para_gerar_sinonimos.txt gerado pelo script e anexe o arquivo keywords_frequencias.csv.]",
+     c:"Revise cada grupo antes de salvar o sinonimos.txt. Não junte termos com sentidos diferentes só porque são parecidos."},
+    {t:"Interpretar os resultados", fin:"interpretacao",
+     d:"Aqui a IA ajuda de verdade: ela lê as tabelas que o script exportou e sugere padrões e leituras possíveis. Envie um resultado de cada vez.",
+     p:"Rodei uma análise bibliométrica sobre: {pergunta}\nAbaixo está o resultado de [nome do resultado, por exemplo: Thematic Map com centralidade e densidade de cada cluster; referências seminais do RPYS; rede de cocitação]. Descreva os padrões que aparecem, proponha interpretações e aponte limitações. Para cada afirmação, indique o dado da tabela que a sustenta. Não invente números nem cite estudos que não estejam na tabela.\n\n[cole a tabela exportada pelo script]",
+     c:"Leia os artigos centrais de cada cluster e as referências seminais antes de aceitar uma interpretação."}],
+   nao:["Fazer a análise ou calcular indicadores com a IA. Os números vêm do script.","Gerar gráficos ou figuras com IA de imagem (vermelho). Gráficos saem do software de análise.","Nomear clusters sem ler os artigos centrais."]},
+  lexicometria:{passos:[
+    {t:"Preparar o corpus", fin:"codigo",
+     d:"A IA ajuda a converter e limpar os textos para o formato do software.",
+     p:"Escreva um script em Python que converta minha planilha (colunas: ID, ano, resumo) no formato de corpus do IRaMuTeQ, com uma linha de comando **** *ano_AAAA por texto, e que una os termos compostos desta lista com sublinhado: [lista].",
+     c:"Abra o corpus gerado e confira uma amostra de textos."},
+    {t:"Listar termos compostos e palavras a remover", fin:"palavras",
+     d:"Ajuda a decidir o que unir (ex.: purchase_intention) e o que tirar da análise.",
+     p:"Com base nos resumos abaixo, liste expressões de duas ou três palavras que devem ser tratadas como um termo único e palavras genéricas que podem ser removidas. Justifique cada sugestão.\n\n[cole uma amostra de resumos]",
+     c:"Registre a lista final no campo de preparação do corpus."},
+    {t:"Interpretar classes", fin:"interpretacao",
+     d:"A IA sugere leituras. A interpretação final é sua.",
+     p:"Estas são as classes da classificação hierárquica descendente, com as palavras características e o qui-quadrado de cada uma: [cole]. Sugira uma interpretação para cada classe e indique quais palavras a sustentam.",
+     c:"Leia os segmentos de texto típicos de cada classe no software."}],
+   nao:["Decidir a interpretação final das classes.","Produzir resultados que o software não gerou (vermelho)."]},
+  codificacao:{passos:[
+    {t:"Rascunhar o livro de códigos", fin:"codificacao",
+     d:"Um rascunho ajuda a começar. Os códigos precisam ser testados nos estudos.",
+     p:"Com base no framework {fws}, proponha um livro de códigos para a pergunta: {pergunta}\nPara cada código, informe nome, definição, critério de aplicação e um exemplo.",
+     pSemFw:"Vou codificar os estudos de forma indutiva, sem framework predefinido, para a pergunta: {pergunta}\nA partir dos trechos abaixo, proponha categorias iniciais de codificação. Para cada uma, informe nome, definição, critério de aplicação e o trecho que a originou.\n\n[cole trechos de 3 a 5 estudos]",
+     c:"Teste o livro de códigos em 3 a 5 estudos e ajuste antes de codificar o restante."},
+    {t:"Extração assistida", fin:"extracao",
+     d:"A IA lê o artigo e devolve uma linha no formato das colunas da sua matriz, pronta para colar no modelo de planilha e importar. Envie apenas artigos publicados, um de cada vez. Não suba material confidencial, não publicado ou cuja licença proíba o uso em ferramentas de IA.",
+     p:"Você vai extrair dados de um artigo publicado para a matriz de uma revisão sistemática sobre: {pergunta}\nPreencha uma linha com exatamente estas colunas, nesta ordem: {colunas}.\nRegras:\n1. Use apenas informações do artigo. Se algo não estiver no texto, escreva “não informado”.\n2. Em Teoria, Contexto e Método, separe vários valores com ponto e vírgula.\n3. Depois da linha, liste para cada coluna o trecho exato e a página que justificam o valor.\n4. Entregue a linha também em formato CSV, separada por ponto e vírgula e com o cabeçalho, para eu colar na planilha.\n\n[anexe o PDF do artigo ou cole o texto]",
+     c:"Confira cada célula no PDF do artigo antes de importar. Codifique uma amostra sem IA e compare os resultados."}],
+   nao:["Escrever a síntese final e as conclusões.","Preencher informação que não está no estudo.","Enviar à IA material confidencial, não publicado ou com licença que proíba esse uso."]},
+  agenda:{passos:[
+    {t:"Organizar a agenda TCCM", fin:"agenda",
+     d:"Dê à IA as frequências da sua matriz e as lacunas que você encontrou.",
+     p:"Com base nesta tabela de teorias, contextos, características e métodos dos estudos incluídos [cole] e nas lacunas que identifiquei [cole], organize uma agenda TCCM com perguntas de pesquisa específicas. Para cada pergunta, indique o dado da tabela que a justifica.",
+     c:"Mantenha só as perguntas apoiadas pela sua matriz. Descarte sugestões genéricas."},
+    {t:"Refinar a redação das perguntas", fin:"linguagem",
+     d:"Ajuda a deixar as perguntas mais claras e testáveis.",
+     p:"Revise as perguntas de pesquisa abaixo para que fiquem claras e testáveis, sem mudar o foco de nenhuma. Liste as alterações.\n\n[cole as perguntas]",
+     c:"Confira se o sentido de cada pergunta foi mantido."}],
+   nao:["Criar lacunas sem base na revisão.","Citar estudos sugeridos pela IA sem conferir na fonte."]},
+  relatorio:{passos:[
+    {t:"Revisar linguagem", fin:"linguagem",
+     d:"Revisão de gramática e clareza do texto que você escreveu. A Springer Nature pede que esse uso também seja declarado.",
+     p:"Revise a gramática e a clareza do texto abaixo sem alterar o conteúdo, as citações ou os números. Liste cada alteração feita.\n\n[cole o texto]",
+     c:"Releia a versão final e confira citações e números."},
+    {t:"Traduzir", fin:"traducao",
+     d:"Tradução do manuscrito para submissão em inglês.",
+     p:"Traduza o texto abaixo para o inglês acadêmico, mantendo os termos técnicos desta lista: [lista]. Não altere citações nem números.\n\n[cole o texto]",
+     c:"Revise a tradução inteira. Se possível, peça leitura de um falante nativo."},
+    {t:"Conferir a coerência entre texto e dados", fin:"conferencia",
+     d:"A IA aponta divergências. Você corrige no texto.",
+     p:"Compare os números e afirmações do texto abaixo com a tabela de dados. Aponte toda divergência, sem corrigir.\nTexto: [cole]\nTabela: [cole]",
+     c:"Corrija as divergências conferindo os dados originais."}],
+   nao:["Atribuir autoria à IA (vermelho).","Gerar referências sem conferir cada uma na fonte (vermelho).","Usar imagens geradas por IA no artigo (vermelho)."]}
+};
+(function(){
+  const T = {
+    chatgpt:["ChatGPT","https://chatgpt.com/"], claude:["Claude","https://claude.ai/"], gemini:["Gemini","https://gemini.google.com/"],
+    scopus:["Scopus","https://www.scopus.com/"], wos:["Web of Science","https://www.webofscience.com/"],
+    rayyan:["Rayyan","https://www.rayyan.ai/"], asreview:["ASReview","https://asreview.nl/"],
+    biblio:["Bibliometrix","https://www.bibliometrix.org/"],
+    iramuteq:["IRaMuTeQ","http://www.iramuteq.org/"], notebooklm:["NotebookLM","https://notebooklm.google.com/"],
+    deepl:["DeepL","https://www.deepl.com/translator"], script:["Script no GitHub","https://github.com/lararaposo/bibliometria_compilacao-e-exportacao"], prisma:["PRISMA 2020","https://www.prisma-statement.org/"], osf:["OSF Registries","https://osf.io/registries"]
+  };
+  const C = ["chatgpt","claude","gemini"];
+  const L = {
+    pergunta:[C, C],
+    protocolo:[["prisma","osf",...C], C],
+    busca:[C, ["scopus","wos",...C], ["scopus","wos",...C]],
+    selecao:[C, ["rayyan","asreview",...C]],
+    bibliometria:[C, C],
+    lexicometria:[["iramuteq",...C], ["iramuteq",...C], ["iramuteq",...C]],
+    codificacao:[C, ["notebooklm",...C]],
+    agenda:[C, C],
+    relatorio:[C, ["deepl",...C], C]
+  };
+  for (const id in L) L[id].forEach((keys,i) => { const st = GUIA[id].passos[i]; if (st && !st.links) st.links = keys.map(k => T[k]); });
+})();
+function fillP(t){
+  const s = state, F = QFW[s.pergunta.fw];
+  const map = {
+    pergunta: (s.pergunta.texto||"").trim() || "[sua pergunta de pesquisa]",
+    fwq: s.pergunta.fw, fwq_lista: F.campos.map(c=>c.label.replace(/ \(.*$/,"")).join(", "),
+    elementos: s.pergunta.fw === "NENHUM"
+      ? ((s.pergunta.conceitos||"").trim() ? "Conceitos-chave:\n" + s.pergunta.conceitos.trim() : "Pergunta: " + ((s.pergunta.texto||"").trim() || "[sua pergunta de pesquisa]"))
+      : F.campos.map(c=>`${c.label}: ${(s.pergunta.campos[c.k]||"").trim()||"[preencha na etapa Pergunta]"}`).join("\n"),
+    inclusao: (s.selecao.inclusao||"").trim() || "[critérios de inclusão]",
+    exclusao: (s.selecao.exclusao||"").trim() || "[critérios de exclusão]",
+    base: (s.busca.bases[0]&&s.busca.bases[0].nome) || "[base]",
+    protocolo: s.protocolo.tipo==="SPAR" ? "SPAR-4-SLR (Paul et al., 2021)" : "PRISMA 2020 (Page et al., 2021)",
+    fws: s.codificacao.fws.join(" e "),
+    dims: dimList().map(d=>d.label).join(", ") || "achados principais",
+    colunas: matrixCols().map(c=>c.label).join(" | ")
+  };
+  if (t && typeof t === "object") t = (s.pergunta.fw === "NENHUM" && t.pNone) ? t.pNone : (!s.codificacao.fws.length && t.pSemFw) ? t.pSemFw : t.p;
+  return t.replace(/\{(\w+)\}/g, (m,k) => k in map ? map[k] : m);
+}
+function guiaBlock(id){
+  const g = GUIA[id]; if (!g) return "";
+  return `<section class="card stack guia" aria-labelledby="g-h-${id}">
+    <div><div class="sec-title"><h2 id="g-h-${id}">Como a IA pode ajudar nesta etapa</h2></div>
+    <p class="sec-sub">Regra geral: a IA sugere, você decide e verifica. Copie o prompt, adapte ao seu caso e registre o uso no bloco abaixo. As cores seguem o semáforo.</p></div>
+    <ol class="guia-list">${g.passos.map((x,i)=>{ const F = fin(x.fin); const p = x.semIA ? "" : fillP(x);
+      return `<li class="guia-step"><div class="guia-top"><h3>${esc(x.t)}</h3>${x.semIA?`<span class="sem none">Sem IA</span>`:F&&F.cor?`<span class="sem ${F.cor}">${SEM[F.cor].label}</span>`:""}</div>
+        <p>${esc(x.d)}</p>
+        ${x.como?`<p><b>Como usar:</b> ${esc(x.como)}</p>`:""}
+        ${x.semIA?"":`<div class="guia-prompt"><span class="guia-lbl">Prompt sugerido</span><pre id="gp-${id}-${i}">${esc(p)}</pre>
+          <div class="row-actions"><button class="btn btn-sm" data-action="copy-prompt" data-target="gp-${id}-${i}">Copiar prompt</button>
+          <button class="btn btn-sm" data-action="usar-guia" data-step="${id}" data-i="${i}">Registrar este uso</button></div></div>`}
+        ${x.links?`<div class="row-actions guia-links"><span class="guia-lbl">Abrir ferramenta</span>${x.links.map(([n,u])=>`<a class="btn btn-sm btn-tool" href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join("")}</div>`:""}
+        <p class="guia-check"><b>O que conferir:</b> ${esc(x.c)}</p></li>`;}).join("")}</ol>
+    <div class="callout red"><span><b>Não delegue à IA</b><ul class="nao">${g.nao.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></span></div>
+  </section>`;
+}
+
+/* ---------- Kappa de Cohen ---------- */
+function kappa(){
+  const k = state.selecao.kappa || {}; const a=num(k.a), b=num(k.b), c=num(k.c), d=num(k.d), n=a+b+c+d;
+  if (!n) return null;
+  const po = (a+d)/n, pA = (a+b)/n, pB = (a+c)/n, pe = pA*pB + (1-pA)*(1-pB);
+  const kv = pe === 1 ? (po === 1 ? 1 : 0) : (po - pe)/(1 - pe);
+  const nivel = kv < 0 ? "pobre" : kv <= .20 ? "leve" : kv <= .40 ? "razoável" : kv <= .60 ? "moderada" : kv <= .80 ? "substancial" : "quase perfeita";
+  return {n, po, pe, k:kv, nivel};
+}
+const dec = (x, n=2) => x.toFixed(n).replace(".", ",");
+const kappaTxt = () => { const r = kappa(); return r ? `kappa de Cohen = ${dec(r.k)} (concordância ${r.nivel}, segundo Landis e Koch, 1977; observada = ${dec(r.po*100,1)}%, esperada ao acaso = ${dec(r.pe*100,1)}%; n = ${r.n})` : ""; };
+function kIn(k, label){ const p = "selecao.kappa." + k; return `<div class="kcell"><input type="number" min="0" inputmode="numeric" id="${idOf(p)}" data-path="${p}" data-live="kappa" value="${esc(getP(p)??"")}" aria-label="${esc(label)}" placeholder="0"><span class="hint">${esc(label)}</span></div>`; }
+function kappaHTML(){
+  const r0 = kappa();
+  const r = r0 || {k:0, po:0, pe:0, n:0};
+  const cls = r.k > .60 ? "green" : r.k > .40 ? "amber" : "red";
+  return `<div class="kappa-res">
+    <div class="kstat"><span class="hint">Kappa</span><b class="mono">${dec(r.k)}</b></div>
+    <div class="kstat"><span class="hint">Concordância observada</span><b class="mono">${dec(r.po*100,1)}%</b></div>
+    <div class="kstat"><span class="hint">Concordância esperada ao acaso</span><b class="mono">${dec(r.pe*100,1)}%</b></div>
+    <div class="kstat"><span class="hint">Registros avaliados</span><b class="mono">${r.n}</b></div>
+  </div>
+  ${!r0 ? `<p class="hint">Preencha as quatro células acima. Os resultados aparecem aqui enquanto você digita.</p>` : `<div class="callout ${cls}"><span>Concordância <b>${r.nivel}</b>, segundo Landis e Koch (1977): até 0,20 leve; 0,21 a 0,40 razoável; 0,41 a 0,60 moderada; 0,61 a 0,80 substancial; acima de 0,80 quase perfeita.${r.k <= .60 ? " Revise os critérios com a equipe antes de seguir." : ""}</span></div>`}`;
+}
+
+/* ---------- Rascunho da metodologia (montado por template, sem IA) ---------- */
+function metodologia(lang){
+  const s = state, f = flow(), pt = lang === "pt";
+  const T = (a, b) => pt ? a : b;
+  const X = (v, ph) => { const t = String(v ?? "").trim(); return t ? t : (pt ? `[COMPLETAR: ${ph}]` : `[COMPLETE: ${ph}]`); };
+  const lista = arr => { arr = arr.filter(Boolean); if (arr.length < 2) return arr.join(""); return arr.slice(0,-1).join(", ") + (pt ? " e " : " and ") + arr[arr.length-1]; };
+  const linhas = v => String(v||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const lc = v => { const t = String(v ?? "").trim(); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
+  const Xl = (v, ph) => X(lc(v), ph);
+  const SHORT = {CIMO:{C:["contexto","context"],I:["intervenção","intervention"],M:["mecanismo","mechanism"],O:["resultado (outcome)","outcome"]},
+    SPICE:{S:["cenário","setting"],P:["perspectiva","perspective"],I:["intervenção","intervention"],C:["comparação","comparison"],E:["avaliação","evaluation"]}};
+  const P = [];
+  // 1. Desenho e pergunta
+  const prot = s.protocolo.tipo === "SPAR"
+    ? T("o protocolo SPAR-4-SLR (Paul et al., 2021), organizado nos estágios de reunião (assembling), organização (arranging) e avaliação (assessing) da literatura","the SPAR-4-SLR protocol (Paul et al., 2021), organised into the assembling, arranging and assessing stages")
+    : T("as diretrizes PRISMA 2020 (Page et al., 2021)","the PRISMA 2020 guidelines (Page et al., 2021)");
+  const regMap = {osf:"OSF", prospero:"PROSPERO", outro:T("repositório público","a public registry")};
+  const reg = s.protocolo.registro === "nao" ? T("O protocolo não foi registrado previamente.","The protocol was not pre-registered.")
+    : s.protocolo.registro ? T(`O protocolo foi registrado no ${regMap[s.protocolo.registro]} (${X(s.protocolo.registroId,"identificador do registro")}).`,`The protocol was registered in ${regMap[s.protocolo.registro]} (${X(s.protocolo.registroId,"registration ID")}).`)
+    : T("[COMPLETAR: registro do protocolo]","[COMPLETE: protocol registration]");
+  let perg = T(`A revisão buscou responder à seguinte pergunta: “${X(s.pergunta.texto,"pergunta de pesquisa")}”.`, `The review addressed the following question: “${X(s.pergunta.texto,"research question")}”.`);
+  const fw = s.pergunta.fw;
+  if (fw === "CIMO" || fw === "SPICE"){
+    const F = QFW[fw];
+    const ref = fw === "CIMO" ? "Denyer, Tranfield & van Aken, 2008" : "Booth, 2006";
+    const partes = F.campos.filter(c => fw !== "SPICE" || c.k !== "C" || filled(s.pergunta.campos[c.k])).map(c => `${SHORT[fw][c.k][pt?0:1]}: ${Xl(s.pergunta.campos[c.k], SHORT[fw][c.k][pt?0:1])}`);
+    perg += T(` A pergunta foi estruturada com o framework ${fw} (${ref}), com os seguintes elementos: ${partes.join("; ")}.`, ` The question was structured with the ${fw} framework (${ref}), with the following elements: ${partes.join("; ")}.`);
+  } else if (filled(s.pergunta.conceitos)) {
+    perg += T(` Os conceitos centrais da pergunta são ${lista(linhas(s.pergunta.conceitos))}.`, ` Its core concepts are ${lista(linhas(s.pergunta.conceitos))}.`);
+  }
+  if (filled(s.pergunta.objetivos)) perg += T(` Os objetivos específicos foram: ${lista(linhas(s.pergunta.objetivos).map(x=>lc(x.replace(/\.$/,""))))}.`, ` The specific objectives were: ${lista(linhas(s.pergunta.objetivos).map(x=>x.replace(/\.$/,"")))}.`);
+  P.push(T(`Esta pesquisa consiste em uma revisão sistemática da literatura conduzida segundo ${prot}. ${reg} ${perg}`, `This study is a systematic literature review conducted following ${prot}. ${reg} ${perg}`));
+  // 2. Busca
+  const bases = s.busca.bases.filter(b => filled(b.nome));
+  const datas = [...new Set(bases.map(b => b.data).filter(Boolean))].map(fmtDate);
+  let busca = T(`O domínio da revisão é ${Xl(s.protocolo.dominio,"domínio")}. Foram considerados ${Xl(s.protocolo.tipoFonte,"tipo de fonte")}, adotando como critério de qualidade ${Xl(s.protocolo.qualidadeFonte,"critério de qualidade das fontes")}. `,
+    `The review domain is ${Xl(s.protocolo.dominio,"domain")}. We considered ${Xl(s.protocolo.tipoFonte,"source type")}, using ${Xl(s.protocolo.qualidadeFonte,"source quality criterion")} as the quality criterion. `);
+  busca += T(`A busca foi realizada nas bases ${X(lista(bases.map(b=>b.nome)),"bases")} em ${X(lista(datas),"data da busca")}, cobrindo o período ${Xl(s.busca.periodo,"período")}, em ${Xl(s.busca.idiomas,"idiomas")}, e restrita a ${Xl(s.busca.tipos,"tipos de documento")}.`,
+    `Searches were run in ${X(lista(bases.map(b=>b.nome)),"databases")} on ${X(lista(datas),"search date")}, covering ${Xl(s.busca.periodo,"period")}, in ${Xl(s.busca.idiomas,"languages")}, and limited to ${Xl(s.busca.tipos,"document types")}.`);
+  const strs = bases.map(b => `${b.nome}${filled(b.campos)?` (${b.campos})`:""}: ${X(b.string, T("string de busca","search string"))}`);
+  if (strs.length) busca += T(` As strings utilizadas foram as seguintes. ${strs.join(". ")}.`, ` The search strings were as follows. ${strs.join(". ")}.`);
+  if (filled(s.busca.complementar)) busca += T(` Complementarmente, realizou-se ${s.busca.complementar.trim().replace(/\.$/,"").toLowerCase()}.`, ` A complementary search was also performed (${s.busca.complementar.trim().replace(/\.$/,"")}).`);
+  P.push(busca);
+  // 3. Seleção
+  let sel = T(`Os critérios de inclusão foram: ${X(lista(linhas(s.selecao.inclusao).map(x=>lc(x.replace(/\.$/,"")))),"critérios de inclusão")}. Os critérios de exclusão foram: ${X(lista(linhas(s.selecao.exclusao).map(x=>lc(x.replace(/\.$/,"")))),"critérios de exclusão")}. `,
+    `Inclusion criteria were: ${X(lista(linhas(s.selecao.inclusao).map(x=>x.replace(/\.$/,""))),"inclusion criteria")}. Exclusion criteria were: ${X(lista(linhas(s.selecao.exclusao).map(x=>x.replace(/\.$/,""))),"exclusion criteria")}. `);
+  sel += T(`A triagem foi feita por ${X(s.selecao.revisores,"procedimento de triagem").replace(/^./,c=>c.toLowerCase())}${filled(s.selecao.ferramenta)?`, com apoio do ${s.selecao.ferramenta}`:""}.`, `Screening was performed by ${X(s.selecao.revisores,"screening procedure").replace(/^./,c=>c.toLowerCase())}${filled(s.selecao.ferramenta)?`, using ${s.selecao.ferramenta}`:""}.`);
+  const k = kappa();
+  if (k) sel += T(` A concordância entre os revisores na triagem foi ${k.nivel} (kappa de Cohen = ${dec(k.k)}; concordância observada de ${dec(k.po*100,1)}%; n = ${k.n}), segundo Landis e Koch (1977).`, ` Inter-rater agreement during screening was ${({"pobre":"poor","leve":"slight","razoável":"fair","moderada":"moderate","substancial":"substantial","quase perfeita":"almost perfect"})[k.nivel]} (Cohen's kappa = ${k.k.toFixed(2)}; observed agreement ${(k.po*100).toFixed(1)}%; n = ${k.n}), according to Landis and Koch (1977).`);
+  else sel += T(" [COMPLETAR: concordância entre revisores]", " [COMPLETE: inter-rater agreement]");
+  if (filled(s.selecao.concordancia)) sel += " " + s.selecao.concordancia.trim().replace(/\.?$/,".");
+  const motivos = f.motivos.map(m => `${(m.motivo||T("sem motivo","no reason")).toLowerCase()} (n = ${num(m.n)})`);
+  sel += f.ident ? T(` A busca retornou ${f.ident} registros. Antes da triagem, foram removidos ${f.dup} duplicados, ${f.auto} registros marcados como inelegíveis por ferramentas de automação e ${f.outros} por outros motivos, restando ${f.triados} registros para a leitura de títulos e resumos, dos quais ${f.excT} foram excluídos. Dos ${f.buscados} relatórios buscados para leitura integral, ${f.naoRec} não foram recuperados. Foram avaliados ${f.avaliados} textos completos, e ${f.excE} foram excluídos${motivos.length?` (${motivos.join("; ")})`:""}. Somando ${f.compl} estudos identificados na busca complementar, a amostra final foi de ${f.total} estudos (Figura 1).`,
+    ` The search returned ${f.ident} records. Before screening, ${f.dup} duplicates, ${f.auto} records flagged as ineligible by automation tools and ${f.outros} records for other reasons were removed, leaving ${f.triados} records for title and abstract screening, of which ${f.excT} were excluded. Of the ${f.buscados} reports sought for retrieval, ${f.naoRec} could not be retrieved. We assessed ${f.avaliados} full texts and excluded ${f.excE}${motivos.length?` (${motivos.join("; ")})`:""}. Adding ${f.compl} studies from the complementary search, the final sample comprised ${f.total} studies (Figure 1).`)
+    : T(" [COMPLETAR: contagens do fluxograma]", " [COMPLETE: flow diagram counts]");
+  P.push(sel);
+  // 4. Análises
+  const b = s.bibliometria, l = s.lexicometria;
+  if (b.faz === "sim"){
+    P.push(T(`A análise bibliométrica utilizou dados de ${X(b.fonte,"fonte dos dados")}, processados com ${X(lista(b.software),"software")}. A análise de desempenho contemplou ${X(lista(b.desempenho.map(lc)),"indicadores de desempenho")}, e o mapeamento científico incluiu ${X(lista(b.mapeamento.map(lc)),"técnicas de mapeamento")}, seguindo Donthu et al. (2021).${filled(b.parametros)?` Parâmetros: ${lc(b.parametros).replace(/\.?$/,".")}`:""}`,
+      `The bibliometric analysis used data from ${X(b.fonte,"data source")}, processed with ${X(lista(b.software),"software")}. Performance analysis covered ${X(lista(b.desempenho),"performance indicators")}, and science mapping included ${X(lista(b.mapeamento),"mapping techniques")}, following Donthu et al. (2021).${filled(b.parametros)?` Parameters: ${b.parametros.trim().replace(/\.?$/,".")}`:""}`));
+  }
+  if (l.faz === "sim"){
+    const corpusMap = {titulos:T("títulos","titles"), resumos:T("resumos","abstracts"), titres:T("títulos e resumos","titles and abstracts"), completos:T("textos completos","full texts"), outro:T("outro material","other material")};
+    P.push(T(`A análise lexicométrica foi aplicada a um corpus de ${X(corpusMap[l.corpus],"tipo de texto")} de ${X(l.ntextos,"número de")} estudos, preparado da seguinte forma: ${X(l.pre,"preparação do corpus").replace(/\.?$/,".")} Utilizou-se ${X(lista(l.software),"software")}, com ${X(lista(l.tecnicas.map(lc)),"técnicas")}.`,
+      `The lexicometric analysis was applied to a corpus of ${X(corpusMap[l.corpus],"text type")} from ${X(l.ntextos,"number of")} studies, prepared as follows: ${X(l.pre,"corpus preparation").replace(/\.?$/,".")} We used ${X(lista(l.software),"software")}, applying ${X(lista(l.tecnicas),"techniques")}.`));
+  }
+  // 5. Codificação e agenda
+  const fwsTxt = semFwCod() ? T("em codificação livre, sem framework predefinido","open coding, without a predefined framework")
+    : lista(s.codificacao.fws.map(x => ({IMO:T("no framework IMO (input, mediadores e outcomes)","the IMO framework (inputs, mediators and outcomes)"), ADO:T("no framework ADO (antecedentes, decisões e resultados; Paul & Benito, 2018)","the ADO framework (antecedents, decisions and outcomes; Paul & Benito, 2018)"), "6W":T("nos 6W (quem, quando, onde, como, o quê e por quê; Callahan, 2014)","the 6W (who, when, where, how, what and why; Callahan, 2014)")})[x]));
+  P.push(T(`Os estudos incluídos foram codificados em uma matriz de extração com base ${fwsTxt}, registrando também a teoria, o contexto e o método de cada estudo. As colunas da matriz foram: ${matrixCols().map(c=>lc(c.label)).join(", ")}.${filled(s.codificacao.codebook)?" Os códigos foram definidos em um livro de códigos disponível no material suplementar.":""} A agenda de pesquisa foi organizada com o framework TCCM, que considera teoria, contexto, características e metodologia (Paul & Rosado-Serrano, 2019).`,
+    `Included studies were coded in an extraction matrix based on ${fwsTxt}, also recording each study's theory, context and method. The matrix columns were: ${matrixCols().map(c=>c.label).join(", ")}.${filled(s.codificacao.codebook)?" Codes were defined in a codebook available in the supplementary material.":""} The research agenda was organised with the TCCM framework, covering theory, context, characteristics and methodology (Paul & Rosado-Serrano, 2019).`));
+  // 6. IA
+  const usos = aiUses();
+  const respondidas = STEPS.filter(st => state.ia[st.id]?.usou).length;
+  if (usos.length){
+    const it = usos.map(u => { const F = fin(u.fin); return T(`${X(u.ferramenta,"ferramenta")}${u.versao?` (${u.versao})`:""} na etapa de ${u.step.fase}, para ${F&&F.k!=="outra"?F.pt.charAt(0).toLowerCase()+F.pt.slice(1):X(u.descr,"finalidade")}`, `${X(u.ferramenta,"tool")}${u.versao?` (${u.versao})`:""} during ${u.step.faseEn}, for ${F&&F.k!=="outra"?F.en:X(u.descr,"purpose")}`); });
+    const okVer = usos.every(u => filled(u.verif)) && !usos.some(u => u.cor === "vermelho");
+    P.push(T(`Ferramentas de inteligência artificial generativa foram utilizadas como apoio em etapas específicas: ${it.join("; ")}. ${okVer ? "Todas as saídas foram verificadas pelos autores, e nenhuma decisão de inclusão, análise ou interpretação foi delegada à IA." : "[COMPLETAR: como as saídas da IA foram verificadas pelos autores. Há usos sem verificação registrada ou classificados como vermelho.]"} O registro completo de uso, com datas, prompts e procedimentos de verificação, está disponível no material suplementar, conforme a Portaria CNPq nº 3.004/2026 e as orientações da Springer Nature.`,
+      `Generative artificial intelligence tools were used to support specific stages: ${it.join("; ")}. ${okVer ? "All outputs were verified by the authors, and no inclusion, analysis or interpretation decision was delegated to AI." : "[COMPLETE: how the authors verified AI outputs. Some uses have no verification recorded or are rated red.]"} The full AI-use log, with dates, prompts and verification procedures, is available in the supplementary material.`));
+  } else if (respondidas) {
+    P.push(T("Não foram utilizadas ferramentas de inteligência artificial generativa em nenhuma etapa desta revisão.", "No generative artificial intelligence tools were used at any stage of this review."));
+  } else P.push(T("[COMPLETAR: uso de IA. Responda ao registro de IA em cada etapa.]", "[COMPLETE: AI use. Answer the AI log in each step.]"));
+  const head = T("Metodologia","Methodology");
+  let out = head + "\n\n" + P.join("\n\n");
+  if (!pt) out += "\n\n[Fields were entered in Portuguese; translate them before submission.]";
+  return out;
+}
+
+/* ---------- Telas ---------- */
+const V = {};
+
+V.inicio = () => `
+  ${section("Identificação da revisão","Título, autoria, área e objetivo.",
+    `<div class="grid-2">
+      ${fText("meta.titulo","Título provisório da revisão",{cls:"span-2",ph:"Ex.: Influenciadores virtuais e comportamento do consumidor: revisão sistemática"})}
+      ${fText("meta.autores","Autoras e autores",{ph:"Nomes separados por vírgula"})}
+      ${fText("meta.area","Área e subárea",{ph:"Ex.: Administração, Marketing"})}
+      ${fText("meta.inicio","Data de início",{type:"date"})}
+      ${fText("meta.responsavelIA","Quem preenche o registro de IA",{ph:"Nome ou iniciais",hint:"Vira o padrão do campo Responsável em cada uso."})}
+      ${fText("meta.objetivo","Objetivo geral",{area:true,cls:"span-2",ph:"O que a revisão pretende mapear, explicar ou propor."})}
+    </div>`)}
+`;
+
+V.pergunta = () => {
+  const fw = state.pergunta.fw, F = QFW[fw], livre = fw === "NENHUM";
+  return `
+  ${section("Escolha a estrutura da pergunta","CIMO e SPICE ajudam a decompor a pergunta em elementos que depois viram termos de busca e critérios de inclusão. Se preferir, escreva a pergunta sem framework.",
+    fRadio("pergunta.fw",[{v:"CIMO",t:"CIMO",d:QFW.CIMO.desc+" "+QFW.CIMO.ref+"."},{v:"SPICE",t:"SPICE",d:QFW.SPICE.desc+" "+QFW.SPICE.ref+"."},{v:"NENHUM",t:"Nenhum",d:QFW.NENHUM.desc}]))}
+  ${livre ? "" : section("Elementos da pergunta ("+fw+")","Preencha cada elemento. O exemplo em cinza mostra o tipo de resposta esperado.",
+    `<div class="grid-2">${F.campos.map(c=>fText("pergunta.campos."+c.k,c.label,{hint:c.hint,ph:"Ex.: "+c.ex})).join("")}</div>`)}
+  ${section("Pergunta formulada", livre ? "Escreva a pergunta final com suas palavras." : "Escreva a pergunta final. O botão monta um rascunho com os elementos acima, sem usar IA.",
+    `${fText("pergunta.texto","Pergunta de pesquisa",{area:true,rows:3})}
+     ${livre ? fText("pergunta.conceitos","Conceitos-chave da pergunta",{area:true,rows:3,ph:"Um por linha. Ex.: influenciadores virtuais\nconfiança do consumidor\nintenção de compra",hint:"Esses conceitos viram os blocos de termos da busca e aparecem nos prompts das etapas seguintes."})
+       : `<div><button class="btn btn-sm" data-action="montar-pergunta">Montar rascunho com os elementos</button></div>`}
+     ${fText("pergunta.objetivos","Perguntas secundárias ou objetivos específicos",{area:true,rows:3,ph:"Uma por linha"})}`)}
+`;};
+
+V.protocolo = () => {
+  const t = state.protocolo.tipo;
+  const spar = `
+    <div class="table-wrap"><table class="tbl-plain">
+      <thead><tr><th>Estágio</th><th>Subestágio</th><th>O que registrar</th><th>Onde preencher</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">Assembling (reunir)</td><td>Identificação</td><td>Domínio, perguntas, tipo e qualidade das fontes</td><td><a href="#pergunta">Pergunta</a> e abaixo</td></tr>
+        <tr><td>Aquisição</td><td>Bases, período, palavras-chave, total de registros</td><td><a href="#busca">Busca</a></td></tr>
+        <tr><td rowspan="2">Arranging (organizar)</td><td>Organização</td><td>Códigos e framework de organização (IMO, ADO, 6W, TCCM)</td><td><a href="#codificacao">Codificação</a></td></tr>
+        <tr><td>Purificação</td><td>Tipos de documento excluídos e incluídos</td><td><a href="#selecao">Seleção</a></td></tr>
+        <tr><td rowspan="2">Assessing (avaliar)</td><td>Avaliação</td><td>Métodos de análise e de proposição da agenda</td><td><a href="#bibliometria">Bibliometria</a>, <a href="#lexicometria">Lexicometria</a>, <a href="#agenda">Agenda</a></td></tr>
+        <tr><td>Relato</td><td>Convenções de relato, limitações, fontes de apoio</td><td><a href="#relatorio">Relatório</a></td></tr>
+      </tbody></table></div>`;
+  const prisma = `
+    <div class="table-wrap"><table class="tbl-plain">
+      <thead><tr><th>Seção do PRISMA 2020</th><th>Itens principais</th><th>Onde preencher</th></tr></thead>
+      <tbody>
+        <tr><td>Introdução</td><td>Justificativa e objetivos (3–4)</td><td><a href="#pergunta">Pergunta</a></td></tr>
+        <tr><td>Métodos</td><td>Critérios de elegibilidade, fontes, estratégia de busca, processo de seleção (5–8)</td><td><a href="#busca">Busca</a> e <a href="#selecao">Seleção</a></td></tr>
+        <tr><td>Métodos</td><td>Coleta de dados, itens extraídos, métodos de síntese (9–10, 13)</td><td><a href="#codificacao">Codificação</a> e análises</td></tr>
+        <tr><td>Resultados</td><td>Fluxograma de seleção (16)</td><td><a href="#selecao">Seleção</a></td></tr>
+        <tr><td>Outras informações</td><td>Registro e protocolo, financiamento, conflitos (24–26)</td><td>Abaixo e no <a href="#relatorio">Relatório</a></td></tr>
+      </tbody></table></div>`;
+  return `
+  ${section("Escolha o protocolo de condução e relato","Os dois exigem transparência e reprodutibilidade. O SPAR-4-SLR foi desenhado para revisões em administração e marketing. O PRISMA 2020 é o padrão mais difundido, nascido na saúde.",
+    fRadio("protocolo.tipo",[
+      {v:"SPAR",t:"SPAR-4-SLR",d:"Paul et al. (2021). Três estágios (Assembling, Arranging, Assessing) com dois subestágios cada."},
+      {v:"PRISMA",t:"PRISMA 2020",d:"Page et al. (2021). Checklist de 27 itens e fluxograma de identificação, triagem e inclusão."}]))}
+  ${section(t==="SPAR"?"Mapa do SPAR-4-SLR nesta ferramenta":"Mapa do PRISMA 2020 nesta ferramenta","Cada parte do protocolo é preenchida em uma etapa da trilha. O relatório final junta tudo na ordem do protocolo.", t==="SPAR"?spar:prisma)}
+  ${section("Definições do protocolo","",
+    `<div class="grid-2">
+      ${fText("protocolo.dominio","Domínio da revisão",{ph:"Ex.: marketing de influência com agentes virtuais",hint:"O campo de conhecimento delimitado pela revisão."})}
+      ${fText("protocolo.tipoFonte","Tipo de fonte",{ph:"Ex.: artigos revisados por pares em periódicos",hint:"Artigos, livros, anais, literatura cinzenta."})}
+      ${fText("protocolo.qualidadeFonte","Critério de qualidade das fontes",{ph:"Ex.: periódicos ABS/AJG 2+ ou Qualis A",hint:"Rankings ou listas usados para filtrar as fontes, como ABS/AJG, ABDC, SJR ou Qualis."})}
+      ${fText("protocolo.equipe","Equipe e papéis",{ph:"Ex.: LR e MS fazem a triagem; JP resolve divergências"})}
+      ${fSelect("protocolo.registro","Registro do protocolo",[{k:"osf",pt:"Registrado no OSF"},{k:"prospero",pt:"Registrado no PROSPERO"},{k:"outro",pt:"Registrado em outro repositório"},{k:"nao",pt:"Não registrado"}])}
+      ${fText("protocolo.registroId","Identificador ou link do registro",{ph:"Ex.: DOI do OSF"})}
+      ${fText("protocolo.justificativa","Por que este protocolo",{area:true,cls:"span-2",rows:2})}
+    </div>`)}
+`;};
+
+V.busca = () => `
+  ${section("Bases e strings de busca","Registre cada base com a string exata, os campos pesquisados, a data e quantos registros voltaram. O total alimenta o fluxograma.",
+    `<div class="list">${state.busca.bases.map((b,i)=>`
+      <div class="base-row">
+        <div class="stack" style="gap:12px">
+          <div class="grid-3">
+            ${fText(`busca.bases.${i}.nome`,"Base",{ph:"Ex.: Scopus"})}
+            ${fText(`busca.bases.${i}.data`,"Data da busca",{type:"date"})}
+            ${fText(`busca.bases.${i}.n`,"Registros encontrados",{type:"number",live:"flow"})}
+          </div>
+          ${fText(`busca.bases.${i}.campos`,"Campos e filtros aplicados",{ph:"Ex.: TITLE-ABS-KEY; artigos; inglês; 2010–2025"})}
+          ${fText(`busca.bases.${i}.string`,"String de busca",{area:true,rows:2,mono:true,ph:'Ex.: ("virtual influencer*" OR "CGI influencer*") AND (consumer* OR purchase*)'})}
+        </div>
+        <div><button class="btn btn-sm btn-ghost btn-danger" data-action="del-base" data-i="${i}" aria-label="Remover base ${i+1}">Remover</button></div>
+      </div>`).join("")}</div>
+     <div class="row-actions"><button class="btn" data-action="add-base">+ Adicionar base</button>
+     <span class="hint">Total identificado: <b class="mono" id="total-ident">${flow().ident}</b> registros</span></div>`)}
+  ${section("Limites da busca","",
+    `<div class="grid-2">
+      ${fText("busca.periodo","Período coberto",{ph:"Ex.: 2016 a 2025"})}
+      ${fText("busca.idiomas","Idiomas",{ph:"Ex.: inglês e português"})}
+      ${fText("busca.tipos","Tipos de documento",{ph:"Ex.: artigos e artigos de revisão"})}
+      ${fText("busca.complementar","Busca complementar",{ph:"Ex.: snowballing para trás e para frente",hint:"Referências citadas, citações recebidas, consulta a especialistas."})}
+    </div>`)}
+`;
+
+function flowHTML(){
+  const f = flow(); const spar = state.protocolo.tipo === "SPAR";
+  const bad = x => x < 0 ? " bad" : "";
+  const st = (p,s) => `<div class="flow-stage">${spar ? s : p}</div>`;
+  const warn = [];
+  if (f.triados < 0) warn.push("Os registros removidos antes da triagem passam do total identificado.");
+  if (f.buscados < 0) warn.push("Os excluídos na triagem passam do número de registros triados.");
+  if (f.avaliados < 0) warn.push("Os relatórios não recuperados passam do número buscado.");
+  if (f.incl < 0) warn.push("Os excluídos na elegibilidade passam do número avaliado.");
+  return `
+    <div class="flow">
+      <div class="flow-row">${st("Identificação","Aquisição")}
+        <div class="fbox main"><span>Registros identificados nas bases<small>${esc(f.bases.map(b=>b.nome+": "+b.n).join(" · ")||"Informe na etapa Busca")}</small></span><span class="n">${f.ident}</span></div>
+        <div class="fbox side"><span>Removidos antes da triagem<small>Duplicados ${f.dup} · por automação ${f.auto} · outros ${f.outros}</small></span><span class="n">${f.dup+f.auto+f.outros}</span></div></div>
+      <div class="flow-row">${st("Triagem","Purificação")}
+        <div class="fbox main${bad(f.triados)}"><span>Registros triados (título e resumo)</span><span class="n">${f.triados}</span></div>
+        <div class="fbox side"><span>Excluídos na triagem</span><span class="n">${f.excT}</span></div></div>
+      <div class="flow-row"><div class="empty-cell"></div>
+        <div class="fbox main${bad(f.buscados)}"><span>Relatórios buscados para leitura</span><span class="n">${f.buscados}</span></div>
+        <div class="fbox side"><span>Não recuperados</span><span class="n">${f.naoRec}</span></div></div>
+      <div class="flow-row">${st("Elegibilidade","Purificação")}
+        <div class="fbox main${bad(f.avaliados)}"><span>Relatórios avaliados no texto completo</span><span class="n">${f.avaliados}</span></div>
+        <div class="fbox side"><span>Excluídos, com motivos<small>${esc(f.motivos.map(m=>(m.motivo||"sem motivo")+": "+num(m.n)).join(" · ")||"—")}</small></span><span class="n">${f.excE}</span></div></div>
+      <div class="flow-row">${st("Incluídos","Avaliação")}
+        <div class="fbox main${bad(f.incl)}"><span>Estudos incluídos<small>${f.incl} das bases + ${f.compl} da busca complementar</small></span><span class="n">${f.total}</span></div>
+        <div class="empty-cell"></div></div>
+    </div>
+    ${warn.length?`<div class="callout red"><span><b>Confira as contagens.</b> ${warn.map(esc).join(" ")}</span></div>`:""}`;
+}
+
+V.selecao = () => `
+  ${section("Critérios de elegibilidade","Defina os critérios antes da triagem. Eles devem decorrer da pergunta de pesquisa.",
+    `<div class="grid-2">
+      ${fText("selecao.inclusao","Critérios de inclusão",{area:true,rows:4,ph:"Um por linha. Ex.: estudos empíricos sobre influenciadores virtuais"})}
+      ${fText("selecao.exclusao","Critérios de exclusão",{area:true,rows:4,ph:"Um por linha. Ex.: editoriais, resenhas, anais"})}
+      ${fText("selecao.revisores","Como a triagem foi feita",{ph:"Ex.: dois revisores independentes, cegos"})}
+      ${fText("selecao.concordancia","Observações sobre a concordância",{ph:"Ex.: divergências resolvidas em reunião com terceiro revisor",hint:"O kappa é calculado na seção abaixo."})}
+      ${fText("selecao.ferramenta","Software de triagem",{ph:"Ex.: Rayyan, ASReview, planilha",cls:"span-2",hint:"Se o software usa IA para priorizar ou excluir registros, registre isso no bloco de IA abaixo."})}
+    </div>`)}
+  ${section("Concordância entre revisores (kappa de Cohen)","Informe quantos registros caíram em cada combinação de decisões dos dois revisores na triagem. A ferramenta calcula o kappa aqui mesmo, sem enviar dados para fora.",
+    `<div class="kappa-grid">
+      <div></div><div class="kh">B incluiu</div><div class="kh">B excluiu</div>
+      <div class="kh">A incluiu</div>
+      ${kIn("a","Os dois incluíram")}${kIn("b","A incluiu e B excluiu")}
+      <div class="kh">A excluiu</div>
+      ${kIn("c","A excluiu e B incluiu")}${kIn("d","Os dois excluíram")}
+    </div>
+    <div id="kappa-box">${kappaHTML()}</div>
+    <p class="hint">Também serve para medir a concordância entre um revisor humano e a IA na triagem assistida: use a IA como revisor B e registre o resultado no bloco de uso de IA.</p>`)}
+  ${section("Contagens da seleção","Os números calculados se atualizam enquanto você digita. Os registros identificados vêm da etapa Busca.",
+    `<div class="grid-3">
+      ${fText("selecao.n.dup","Duplicados removidos",{type:"number",live:"flow"})}
+      ${fText("selecao.n.auto","Excluídos por ferramenta de automação",{type:"number",live:"flow",hint:"O PRISMA 2020 pede esse número à parte."})}
+      ${fText("selecao.n.outros","Removidos por outros motivos",{type:"number",live:"flow"})}
+      ${fText("selecao.n.excTriagem","Excluídos na triagem de título e resumo",{type:"number",live:"flow"})}
+      ${fText("selecao.n.naoRec","Textos completos não recuperados",{type:"number",live:"flow"})}
+      ${fText("selecao.n.complementar","Incluídos pela busca complementar",{type:"number",live:"flow"})}
+    </div>
+    <div class="field"><span class="flabel">Exclusões na leitura do texto completo, por motivo</span>
+      <div class="list">${state.selecao.motivos.map((m,i)=>`
+        <div class="motivo">
+          <input type="text" aria-label="Motivo ${i+1}" id="${idOf(`selecao.motivos.${i}.motivo`)}" data-path="selecao.motivos.${i}.motivo" data-live="flow" value="${esc(m.motivo)}" placeholder="Ex.: não trata de influenciadores virtuais">
+          <input type="number" min="0" aria-label="Quantidade do motivo ${i+1}" id="${idOf(`selecao.motivos.${i}.n`)}" data-path="selecao.motivos.${i}.n" data-live="flow" value="${esc(m.n)}" placeholder="0">
+          <button class="btn btn-sm btn-ghost btn-danger" data-action="del-motivo" data-i="${i}" aria-label="Remover motivo ${i+1}">×</button>
+        </div>`).join("")}</div>
+      <div><button class="btn btn-sm" data-action="add-motivo">+ Motivo</button></div>
+    </div>`)}
+  ${section(state.protocolo.tipo==="SPAR"?"Fluxo da seleção (rótulos do SPAR-4-SLR)":"Fluxograma PRISMA 2020","",`<div id="flow-box">${flowHTML()}</div>`)}
+`;
+
+V.bibliometria = () => {
+  const b = state.bibliometria;
+  const body = b.faz === "nao"
+    ? ""
+    : `${section("Rodar a análise com o script em R","Para a análise em si, use um script reprodutível. O script bibliometria_compilacao-e-exportacao (Raposo) roda no R com o bibliometrix.",
+        `<p class="lead" style="font-size:.95rem">Ele junta os arquivos da Scopus e da Web of Science, harmoniza as referências citadas, remove duplicados e gera o resumo para o fluxograma PRISMA. Depois exporta cerca de 26 análises: produção anual, autores, periódicos, países, citações, cocitação, coocorrência, Thematic Map, Thematic Evolution, RPYS e Three-Field Plot. Os parâmetros de cada execução ficam salvos em 00_parametros_execucao.csv.</p>
+         <p><b>Como usar:</b> exporte a Web of Science em texto simples (Full Record and Cited References) e a Scopus em CSV com Abstract &amp; keywords e References. Coloque tudo em uma pasta, abra o script no RStudio e execute o arquivo inteiro (Source). As janelas pedem o período, os cortes da evolução temática e o tamanho dos rankings. Na primeira rodada, o script gera um prompt para harmonizar sinônimos de palavras-chave (veja o bloco de IA abaixo); na segunda, use o sinonimos.txt revisado.</p>
+         <p class="guia-check"><b>O que conferir:</b> compare o 00_Resumo_PRISMA.txt com as contagens da etapa Seleção e guarde o _log_erros.txt e o arquivo de parâmetros como material suplementar.</p>
+         <div class="row-actions"><a class="btn btn-sm btn-tool" href="https://github.com/lararaposo/bibliometria_compilacao-e-exportacao" target="_blank" rel="noopener noreferrer">Script no GitHub ↗</a><a class="btn btn-sm btn-tool" href="https://www.bibliometrix.org/" target="_blank" rel="noopener noreferrer">Bibliometrix ↗</a></div>`)}
+      ${section("Dados e software","A análise bibliométrica descreve o campo com dados de publicação e citação. Donthu et al. (2021) a dividem em análise de desempenho e mapeamento científico.",
+        `<div class="grid-2">
+          ${fText("bibliometria.fonte","Fonte e formato dos dados",{ph:"Ex.: Scopus, exportação .bib com referências citadas"})}
+          ${fText("bibliometria.parametros","Parâmetros",{ph:"Ex.: mínimo de 5 ocorrências; normalização por associação"})}
+        </div>
+        ${fChecks("bibliometria.software","Software",["Script bibliometria_compilacao-e-exportacao (R)","Bibliometrix / Biblioshiny","VOSviewer","CiteSpace","Gephi","R ou Python próprios","Excel"])}`)}
+      ${section("Técnicas","",
+        `${fChecks("bibliometria.desempenho","Análise de desempenho",["Produção anual","Autores mais produtivos","Periódicos","Países e instituições","Artigos mais citados","Índice h"])}
+         ${fChecks("bibliometria.mapeamento","Mapeamento científico",["Análise de citação","Cocitação","Acoplamento bibliográfico","Coautoria","Coocorrência de palavras","Mapa temático"])}`)}
+      ${section("Resultados","",
+        `${fText("bibliometria.clusters","Clusters ou temas identificados",{area:true,rows:4,ph:"Nome de cada cluster e o que o caracteriza"})}
+         ${fText("bibliometria.achados","Principais achados",{area:true,rows:4})}`)}`;
+  return section("Esta revisão inclui análise bibliométrica?","",
+    fRadio("bibliometria.faz",[{v:"sim",t:"Sim"},{v:"nao",t:"Não"}])) + body;
+};
+
+V.lexicometria = () => {
+  const l = state.lexicometria;
+  const body = l.faz === "nao"
+    ? ""
+    : `${section("Corpus","A análise lexicométrica trata o vocabulário dos textos de forma estatística para revelar classes e relações entre palavras. O IRaMuTeQ (Camargo e Justo, 2013) é gratuito e muito usado no Brasil.",
+        `<div class="grid-2">
+          ${fSelect("lexicometria.corpus","Textos analisados",[{k:"titulos",pt:"Títulos"},{k:"resumos",pt:"Resumos"},{k:"titres",pt:"Títulos e resumos"},{k:"completos",pt:"Textos completos"},{k:"outro",pt:"Outro"}])}
+          ${fText("lexicometria.ntextos","Número de textos no corpus",{type:"number"})}
+          ${fText("lexicometria.pre","Preparação do corpus",{area:true,rows:3,cls:"span-2",ph:"Idioma, lematização, palavras removidas, termos compostos unidos (ex.: virtual_influencer)"})}
+        </div>
+        ${fChecks("lexicometria.software","Software",["IRaMuTeQ","R (quanteda, tidytext)","Python","KH Coder","Voyant Tools"])}`)}
+      ${section("Técnicas e resultados","",
+        `${fChecks("lexicometria.tecnicas","Técnicas",["Estatísticas textuais","Classificação hierárquica descendente (Reinert)","Análise de similitude","Análise fatorial de correspondência","Nuvem de palavras","Modelagem de tópicos"])}
+         ${(state.lexicometria.tecnicas||[]).includes("Modelagem de tópicos")?`<div class="callout amber"><span>Modelagem de tópicos ajusta um modelo aos seus dados. A Portaria CNPq 3.004/2026 pede que a IA preditiva seja declarada quando houver treinamento de modelo (art. 9º). Registre no bloco de IA desta etapa, com tipo IAP.</span></div>`:""}
+         ${fText("lexicometria.classes","Classes ou tópicos identificados",{area:true,rows:4,ph:"Classe, percentual do corpus e palavras características"})}
+         ${fText("lexicometria.interpretacao","Interpretação",{area:true,rows:4})}`)}`;
+  return section("Esta revisão inclui análise lexicométrica?","",
+    fRadio("lexicometria.faz",[{v:"sim",t:"Sim"},{v:"nao",t:"Não"}])) + body;
+};
+
+const semFwCod = () => !state.codificacao.fws.length;
+const fwsLabel = () => semFwCod() ? "codificação livre, sem framework" : state.codificacao.fws.join(", ");
+function freeCols(){
+  const seen = new Set();
+  return String(state.codificacao.colunas||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(label => {
+    let k = "livre_" + label.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+    while (seen.has(k)) k += "_"; seen.add(k);
+    return {k, label, grp:"Livre"};
+  });
+}
+function dimList(){
+  return semFwCod() ? freeCols() : state.codificacao.fws.flatMap(f => CFW[f].dims.map(d => ({...d, grp:CFW[f].nome})));
+}
+function matrixCols(){
+  const fixed = [{k:"estudo",label:"Estudo (autor, ano)",grp:""},{k:"teoria",label:"Teoria",grp:"TCCM"},{k:"contexto",label:"Contexto",grp:"TCCM"},{k:"metodo",label:"Método",grp:"TCCM"}];
+  return fixed.concat(dimList());
+}
+function matrixHTML(){
+  const cols = matrixCols(), rows = state.codificacao.matriz;
+  return `<div class="table-wrap"><table class="matrix"><thead><tr>${cols.map(c=>`<th>${c.grp?`<span class="grp">${esc(c.grp)}</span>`:""}${esc(c.label)}</th>`).join("")}<th></th></tr></thead>
+      <tbody>${rows.map((r,i)=>`<tr>${cols.map(c=>`<td><textarea rows="2" aria-label="${esc(c.label)}, linha ${i+1}" id="${idOf(`codificacao.matriz.${i}.${c.k}`)}" data-path="codificacao.matriz.${i}.${c.k}">${esc(r[c.k]||"")}</textarea></td>`).join("")}
+        <td><button class="btn btn-sm btn-ghost btn-danger" data-action="del-row" data-i="${i}" aria-label="Remover linha ${i+1}">×</button></td></tr>`).join("")}</tbody></table></div>`;
+}
+function sinteseHTML(){
+  const d = dimList();
+  if (!d.length) return `<p class="hint">Defina ao menos uma coluna livre acima para ter campos de síntese.</p>`;
+  return `<div class="grid-2">${d.map(x=>fText("codificacao.sintese."+x.k,`${x.grp} · ${x.label}`,{area:true,rows:3})).join("")}</div>`;
+}
+V.codificacao = () => {
+  const rows = state.codificacao.matriz, livre = semFwCod();
+  return `
+  ${section("Estrutura de codificação","Escolha uma ou mais estruturas, ou Nenhum para codificar com colunas próprias. As colunas da matriz se ajustam à escolha. Teoria, contexto e método aparecem sempre porque alimentam a agenda TCCM.",
+    `<div class="checks">${Object.keys(CFW).map(k=>`<label class="chk"><input type="checkbox" data-path="codificacao.fws" value="${k}"${state.codificacao.fws.includes(k)?" checked":""} data-rerender>${k}</label>`).join("")}<label class="chk"><input type="checkbox" data-path="codificacao.fws" value="NENHUM"${livre?" checked":""} data-rerender>Nenhum</label></div>
+     <div class="grid-3">${Object.entries(CFW).map(([k,f])=>`<p class="hint"><b>${k}</b>: ${esc(f.desc)} ${esc(f.ref)}.</p>`).join("")}</div>
+     ${livre ? fText("codificacao.colunas","Colunas da matriz",{area:true,rows:3,live:"cols",ph:"Uma por linha. Ex.: Achados principais\nVariáveis estudadas\nLimitações",hint:"Cada linha vira uma coluna da matriz e um campo de síntese."}) : ""}
+     ${fText("codificacao.codebook","Livro de códigos",{area:true,rows:4,ph:"Defina cada código e dê um exemplo. Ex.: Credibilidade = percepção de que a fonte é confiável e especialista."})}`)}
+  ${section("Matriz de extração","Uma linha por estudo incluído. Preencha aqui ou em planilha: baixe o modelo, preencha à mão ou com apoio de IA (veja o bloco de IA abaixo) e importe. Em teoria, contexto e método, separe vários valores com ponto e vírgula para que a agenda conte as ocorrências.",
+    `<div id="matrix-box">${matrixHTML()}</div>
+     <div class="row-actions"><button class="btn" data-action="add-row">+ Adicionar estudo</button><span class="hint">${rows.filter(r=>filled(r.estudo)).length} estudos codificados</span></div>
+     <div class="sheet-bar">
+       <span class="guia-lbl">Planilha</span>
+       <button class="btn btn-sm" data-action="modelo-xlsx">Baixar modelo (.xlsx)</button>
+       <button class="btn btn-sm" data-action="modelo-csv">Baixar modelo (.csv)</button>
+       <button class="btn btn-sm btn-primary" data-action="importar-matriz">Importar planilha (.xlsx ou .csv)</button>
+       <button class="btn btn-sm btn-ghost" data-action="export-matriz-xlsx">Baixar matriz preenchida (.xlsx)</button>
+       <button class="btn btn-sm btn-ghost" data-action="export-matriz">(.csv)</button>
+     </div>
+     <p class="hint">O modelo traz as colunas da estrutura escolhida acima. Mantenha a primeira linha com os nomes das colunas. A importação lê a primeira aba do arquivo.</p>`)}
+  ${section("Síntese por dimensão","Resuma o que a literatura mostra em cada dimensão, agrupando os códigos em categorias.",
+    `<div id="sintese-box">${sinteseHTML()}</div>`)}
+`;};
+
+function freq(key){
+  const m = {};
+  state.codificacao.matriz.forEach(r => String(r[key]||"").split(";").map(x=>x.trim()).filter(Boolean).forEach(x => { const k=x.toLowerCase(); m[k] = m[k] || {t:x,n:0}; m[k].n++; }));
+  return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,12);
+}
+V.agenda = () => {
+  const L = [
+    {k:"T", t:"Teoria", h:"Quais teorias sustentam os estudos? Quais faltam ou poderiam ser combinadas?", f:"teoria"},
+    {k:"C", t:"Contexto", h:"Em quais países, setores e públicos os estudos ocorreram? Onde há pouca evidência?", f:"contexto"},
+    {k:"Ca", t:"Características", h:"Quais variáveis e construtos foram estudados? Quais relações ainda não foram testadas?", f:null},
+    {k:"M", t:"Metodologia", h:"Quais desenhos, amostras e técnicas dominam? Que métodos trariam avanço?", f:"metodo"}];
+  return `
+  ${section("Agenda de pesquisa com TCCM","Paul e Rosado-Serrano (2019) organizam a agenda em teoria, contexto, características e metodologia. Para cada dimensão, descreva o que já foi feito e proponha caminhos.",
+    `<div class="tccm">${L.map(x=>{ const fr = x.f ? freq(x.f) : [];
+      return `<div class="tccm-card"><div style="display:flex;gap:10px;align-items:baseline"><span class="tccm-letter">${x.k==="Ca"?"C":x.k}</span><h3>${x.t}</h3></div>
+        <p class="hint">${esc(x.h)}</p>
+        ${x.f?`<div><span class="hint">Na sua matriz:</span><div class="freq">${fr.length?fr.map(o=>`<span>${esc(o.t)} (${o.n})</span>`).join(""):'<span>nada codificado ainda</span>'}</div></div>`:""}
+        ${fText(`agenda.${x.k}.atual`,"O que a literatura já fez",{area:true,rows:3})}
+        ${fText(`agenda.${x.k}.futuro`,"Perguntas para pesquisas futuras",{area:true,rows:3})}
+      </div>`;}).join("")}</div>
+     ${fText("agenda.lacunas","Principais lacunas, em síntese",{area:true,rows:3})}`)}
+`;};
+
+/* ---------- Relatório ---------- */
+function sparRows(){
+  const s = state, f = flow();
+  const pq = QFW[s.pergunta.fw];
+  const metodos = [s.bibliometria.faz==="sim"?"análise bibliométrica ("+(s.bibliometria.software.join(", ")||"software não informado")+")":"",
+    s.lexicometria.faz==="sim"?"análise lexicométrica ("+(s.lexicometria.software.join(", ")||"software não informado")+")":"",
+    (semFwCod() ? "codificação livre" : "codificação "+s.codificacao.fws.join(", "))].filter(Boolean).join("; ");
+  return [
+    ["Assembling","Identificação","Domínio: "+(s.protocolo.dominio||"—")+". Pergunta ("+fwLabel()+"): "+(s.pergunta.texto||"—")+". Tipo de fonte: "+(s.protocolo.tipoFonte||"—")+". Qualidade: "+(s.protocolo.qualidadeFonte||"—")+"."],
+    ["","Aquisição","Bases: "+(f.bases.map(b=>b.nome).join(", ")||"—")+". Período: "+(s.busca.periodo||"—")+". Total retornado: "+f.ident+" registros."],
+    ["Arranging","Organização","Códigos: "+matrixCols().map(c=>c.label).join(", ")+". Framework: "+(semFwCod() ? "codificação livre, sem framework," : s.codificacao.fws.join(", "))+" e TCCM."],
+    ["","Purificação","Excluídos: "+(f.ident-f.total)+" registros. Critérios de exclusão: "+(s.selecao.exclusao.replace(/\n+/g,"; ")||"—")+". Incluídos: "+f.total+" estudos."+(kappa()?" Concordância na triagem: "+kappaTxt()+".":"")],
+    ["Assessing","Avaliação","Métodos de análise: "+metodos+". Agenda: TCCM (Paul e Rosado-Serrano, 2019)."],
+    ["","Relato","Fluxograma, tabelas e matriz de extração. Limitações: "+(s.relatorio.limitacoes||"—")+". Apoio: "+(s.relatorio.apoio||"—")+"."]
+  ];
+}
+function declaracao(lang){
+  const usos = aiUses();
+  const answered = STEPS.filter(s => state.ia[s.id]?.usou);
+  const semIA = STEPS.filter(s => state.ia[s.id]?.usou === "nao");
+  const onde = {pt:{suplementar:"no material suplementar",apendice:"em apêndice",solicitacao:"mediante solicitação aos autores"},
+    en:{suplementar:"in the supplementary material",apendice:"in an appendix",solicitacao:"from the authors upon request"}}[lang][state.relatorio.promptsOnde||"suplementar"];
+  if (lang === "pt"){
+    if (!usos.length){
+      if (!answered.length) return "Responda ao registro de IA em cada etapa para gerar a declaração.";
+      return "Declaração de uso de inteligência artificial\n\nOs autores declaram que não utilizaram ferramentas de inteligência artificial generativa em nenhuma etapa desta revisão sistemática de literatura, incluindo a busca, a seleção, a análise dos estudos e a redação do manuscrito.";
+    }
+    const linhas = usos.map(u => {
+      const F = fin(u.fin); const S = SAIDA.find(x=>x.k===u.saida);
+      let t = `• ${u.ferramenta||"[ferramenta]"}${u.versao?" ("+u.versao+")":""}, em ${u.data?fmtDate(u.data):"[data]"}, na etapa de ${u.step.fase}, para ${F&&F.k!=="outra"?F.pt.charAt(0).toLowerCase()+F.pt.slice(1):(u.descr||"[finalidade]")}.`;
+      if (u.descr && F && F.k!=="outra") t += " " + u.descr.trim().replace(/\.?$/,".");
+      if (u.tipo === "IAP") t += " Ferramenta de inteligência artificial preditiva.";
+      if (u.dados === "sensiveis") t += " Salvaguardas para dados pessoais: " + (filled(u.salvaguarda) ? u.salvaguarda.trim().replace(/\.?$/,".") : "[descreva a anonimização ou outra salvaguarda].");
+      if (S) t += " Resultado: " + S.pt.toLowerCase() + ".";
+      t += " Verificação: " + (u.verif ? u.verif.trim().replace(/\.?$/,".") : "[descreva como o resultado foi verificado].");
+      return t;
+    }).join("\n");
+    const semTxt = semIA.length ? `\n\nNão houve uso de IA nas etapas de ${semIA.map(s=>s.fase).join(", ")}.` : "";
+    return `Declaração de uso de inteligência artificial\n\nNesta revisão sistemática de literatura, os autores utilizaram ferramentas de inteligência artificial ${usos.some(u=>u.tipo==="IAP")?"generativa e preditiva":"generativa"} nas etapas e finalidades descritas a seguir:\n\n${linhas}${semTxt}\n\nOs prompts e o registro completo de uso, com datas, versões e procedimentos de verificação, estão disponíveis ${onde}. Todo conteúdo gerado com apoio de IA foi verificado pelos autores, sem delegar essa verificação a ferramentas de IA, e os autores assumem integral responsabilidade pelo trabalho, conforme a Portaria CNPq nº 3.004/2026. Nenhuma ferramenta de IA é listada como autora.`;
+  }
+  if (!usos.length){
+    if (!answered.length) return "Complete the AI log in each step to generate the statement.";
+    return "Declaration of generative AI use\n\nThe authors declare that no generative artificial intelligence tools were used at any stage of this systematic literature review, including the search, screening, analysis of studies and writing of the manuscript.";
+  }
+  const linhas = usos.map(u => {
+    const F = fin(u.fin); const S = SAIDA.find(x=>x.k===u.saida);
+    let t = `• ${u.ferramenta||"[tool]"}${u.versao?" ("+u.versao+")":""}, on ${u.data||"[date]"}, during the ${u.step.faseEn} stage, for ${F&&F.k!=="outra"?F.en:(u.descr||"[purpose]")}.`;
+    if (u.tipo === "IAP") t += " Predictive AI tool.";
+    if (u.dados === "sensiveis") t += " Safeguards for personal data: " + (filled(u.salvaguarda) ? u.salvaguarda.trim().replace(/\.?$/,".") : "[describe anonymisation or other safeguards].");
+    if (S) t += " " + S.en.charAt(0).toUpperCase() + S.en.slice(1) + ".";
+    t += " Verification: " + (u.verif ? u.verif.trim().replace(/\.?$/,".") : "[describe how the output was checked].");
+    return t;
+  }).join("\n");
+  const semTxt = semIA.length ? `\n\nNo AI tools were used in the following stages: ${semIA.map(s=>s.faseEn).join(", ")}.` : "";
+  return `Declaration of generative AI use\n\nIn this systematic literature review, the authors used ${usos.some(u=>u.tipo==="IAP")?"generative and predictive":"generative"} artificial intelligence tools in the stages and for the purposes described below:\n\n${linhas}${semTxt}\n\nThe prompts and the full AI-use log, including dates, versions and verification procedures, are available ${onde}. All AI-assisted content was reviewed by the authors, who take full responsibility for the work. No AI tool is listed as an author.\n\n[Descriptions of purposes and verification were entered in Portuguese; translate them before submission.]`;
+}
+
+V.relatorio = () => {
+  const usos = aiUses();
+  const pend = STEPS.filter(s => !state.ia[s.id]?.usou);
+  const reds = usos.filter(u => u.cor === "vermelho");
+  const semVerif = usos.filter(u => !filled(u.verif));
+  const lang = state.relatorio.lang;
+  const declTxt = state.relatorio.declaracao || declaracao(lang);
+  const alerts = [];
+  if (pend.length) alerts.push(`<div class="callout amber"><span><b>${pend.length} etapa(s) sem resposta no registro de IA:</b> ${pend.map(s=>`<a href="#${s.id}">${esc(s.title)}</a>`).join(", ")}.</span></div>`);
+  if (reds.length) alerts.push(`<div class="callout red"><span><b>${reds.length} uso(s) classificado(s) como vermelho.</b> Revise antes de submeter: ${reds.map(u=>`<a href="#${u.step.id}">${esc(u.step.title)}</a>`).join(", ")}.</span></div>`);
+  if (semVerif.length) alerts.push(`<div class="callout amber"><span><b>${semVerif.length} uso(s) sem descrição da verificação humana.</b> Esse campo sustenta a declaração.</span></div>`);
+  if (!alerts.length && usos.length) alerts.push(`<div class="callout green"><span>Todas as etapas foram respondidas e todos os usos têm verificação registrada.</span></div>`);
+  return `
+  ${section("Situação do projeto","",
+    `<div class="status-list">${STEPS.map(s=>{const ia=state.ia[s.id]?.usou; return `<a class="status-item" href="#${s.id}"><span>${esc(s.title)}</span><span class="row-actions"><span class="mono hint">${Math.round(progress(s.id)*100)}%</span><span class="ia-flag ${ia||""}">IA: ${ia==="sim"?"sim":ia==="nao"?"não":"?"}</span></span></a>`;}).join("")}</div>
+     ${alerts.join("")}`)}
+  ${section("Registro consolidado de uso de IA",`${usos.length} uso(s) registrado(s). Esta tabela vai no material suplementar.`,
+    usos.length ? `<div class="table-wrap"><table class="tbl-plain"><thead><tr><th>Etapa</th><th>Ferramenta e versão</th><th>Data</th><th>Finalidade</th><th>Cor</th><th>Verificação</th></tr></thead><tbody>
+      ${usos.map(u=>`<tr><td>${esc(u.step.title)}</td><td>${esc(u.ferramenta||"—")}${u.versao?" · "+esc(u.versao):""}</td><td class="mono">${esc(fmtDate(u.data)||"—")}</td><td>${esc(fin(u.fin)?.pt||u.descr||"—")}</td><td>${u.cor?`<span class="sem ${u.cor}">${SEM[u.cor].label}</span>`:"—"}</td><td>${esc(u.verif||"—")}</td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="hint">Nenhum uso de IA registrado até agora.</p>`)}
+  ${section("Declaração de uso de IA","Gerada a partir do registro. Você pode editar o texto. Confira as normas da revista antes de submeter.",
+    `<div class="row-actions">
+      <div class="seg" role="group" aria-label="Idioma da declaração"><button data-action="lang" data-lang="pt" aria-pressed="${lang==="pt"}">Português</button><button data-action="lang" data-lang="en" aria-pressed="${lang==="en"}">English</button></div>
+      ${fSelect("relatorio.promptsOnde","Onde ficam os prompts",[{k:"suplementar",pt:"Material suplementar"},{k:"apendice",pt:"Apêndice"},{k:"solicitacao",pt:"Mediante solicitação"}],{rerender:true})}
+     </div>
+     <textarea id="decl" class="decl" data-path="relatorio.declaracao" aria-label="Texto da declaração">${esc(declTxt)}</textarea>
+     <div class="row-actions"><button class="btn btn-primary" data-action="copy-decl">Copiar declaração</button><button class="btn" data-action="decl-txt">Baixar (.txt)</button><button class="btn" data-action="regen-decl">Gerar de novo a partir do registro</button>
+     ${state.relatorio.declaracao?'<span class="hint">Texto editado por você. Gerar de novo substitui a edição.</span>':""}</div>`)}
+  ${section("Rascunho da metodologia","Primeira versão da seção de Metodologia, montada pela ferramenta a partir do que você preencheu, sem uso de IA. Edite o texto à vontade. Os trechos [COMPLETAR] indicam dados que faltam.",
+    `<div class="row-actions">
+      <div class="seg" role="group" aria-label="Idioma da metodologia"><button data-action="met-lang" data-lang="pt" aria-pressed="${(state.relatorio.metLang||"pt")==="pt"}">Português</button><button data-action="met-lang" data-lang="en" aria-pressed="${state.relatorio.metLang==="en"}">English</button></div>
+      <span class="hint">${(()=>{ const n = ((state.relatorio.metodologia || metodologia(state.relatorio.metLang||"pt")).match(/\[(COMPLETAR|COMPLETE)/g)||[]).length; return n ? n + " trecho(s) a completar" : "Nenhum trecho pendente"; })()}</span>
+     </div>
+     <textarea id="met" class="decl met" data-path="relatorio.metodologia" aria-label="Texto da metodologia">${esc(state.relatorio.metodologia || metodologia(state.relatorio.metLang||"pt"))}</textarea>
+     <div class="row-actions"><button class="btn btn-primary" data-action="met-copy">Copiar metodologia</button><button class="btn" data-action="met-download-txt">Baixar (.txt)</button><button class="btn" data-action="met-regen">Gerar de novo a partir das etapas</button>
+     ${state.relatorio.metodologia?'<span class="hint">Texto editado por você. Gerar de novo substitui a edição.</span>':""}</div>`)}
+  ${section(state.protocolo.tipo==="SPAR"?"Quadro SPAR-4-SLR":"Resumo para o relato PRISMA","Montado com o que você preencheu nas etapas.",
+    `<div class="table-wrap"><table class="tbl-plain"><thead><tr><th>Estágio</th><th>Subestágio</th><th>Conteúdo</th></tr></thead><tbody>
+      ${sparRows().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+     <div class="grid-2">
+      ${fText("relatorio.limitacoes","Limitações da revisão",{area:true,rows:3})}
+      ${fText("relatorio.apoio","Financiamento e fontes de apoio",{area:true,rows:3})}
+     </div>`)}
+  ${section("Baixar","Os arquivos são gerados aqui no navegador.",
+    `<div class="export-grid">
+      <div class="export"><h3>Relatório completo</h3><p>Todas as etapas, fluxograma, matriz, agenda, registro de IA e declaração, em texto simples. Abre em qualquer editor, inclusive Word e Google Docs.</p><button class="btn btn-primary" data-action="export-txt">Baixar relatório (.txt)</button></div>
+      <div class="export"><h3>Referências</h3><p>Métodos, softwares e ferramentas de IA usados no projeto, prontos para a lista de referências. Trechos [CONFERIR] pedem checagem.</p><div class="row-actions"><button class="btn btn-primary" data-action="refs-apa">APA 7 (.txt)</button><button class="btn" data-action="refs-abnt">ABNT (.txt)</button></div></div>
+      <div class="export"><h3>Registro de IA</h3><p>Planilha com cada uso, prompt e verificação. Pronta para o material suplementar.</p><button class="btn" data-action="export-csv">Baixar registro (.csv)</button></div>
+      <div class="export"><h3>Backup do projeto</h3><p>Arquivo para continuar em outro computador ou guardar uma cópia. Use “Abrir backup” para restaurar.</p><button class="btn" data-action="export-json">Baixar backup (.json)</button></div>
+     </div>`)}
+`;};
+
+/* ---------- Markdown e CSV ---------- */
+function buildMD(){
+  const s = state, f = flow(), L = [];
+  const q = x => (x && String(x).trim()) ? String(x).trim() : "—";
+  L.push(`# ${q(s.meta.titulo)}`, "", `**Autoria:** ${q(s.meta.autores)}  `, `**Área:** ${q(s.meta.area)}  `, `**Início:** ${q(fmtDate(s.meta.inicio))}  `, `**Protocolo:** ${s.protocolo.tipo==="SPAR"?"SPAR-4-SLR":"PRISMA 2020"}  `, `**Gerado em:** ${fmtDate(today())}`, "");
+  if (s.exemplo) L.push("> Projeto de exemplo com dados fictícios.", "");
+  L.push("## Objetivo", q(s.meta.objetivo), "");
+  L.push(`## Pergunta de pesquisa (${fwLabel()})`, ...QFW[s.pergunta.fw].campos.map(c=>`- **${c.label}:** ${q(s.pergunta.campos[c.k])}`), ...(s.pergunta.fw==="NENHUM" ? ["**Conceitos-chave:**", q(s.pergunta.conceitos)] : []), "", `**Pergunta:** ${q(s.pergunta.texto)}`, "", `**Objetivos específicos:**`, q(s.pergunta.objetivos), "");
+  L.push("## Protocolo", `- Domínio: ${q(s.protocolo.dominio)}`, `- Tipo de fonte: ${q(s.protocolo.tipoFonte)}`, `- Qualidade das fontes: ${q(s.protocolo.qualidadeFonte)}`, `- Equipe: ${q(s.protocolo.equipe)}`, `- Registro: ${q(s.protocolo.registro)} ${s.protocolo.registroId||""}`, `- Justificativa: ${q(s.protocolo.justificativa)}`, "");
+  L.push("## Busca", "| Base | Data | Campos e filtros | Registros | String |", "|---|---|---|---|---|",
+    ...s.busca.bases.map(b=>`| ${q(b.nome)} | ${q(fmtDate(b.data))} | ${q(b.campos)} | ${num(b.n)} | \`${q(b.string).replace(/\|/g,"\\|").replace(/\n/g," ")}\` |`), "",
+    `- Período: ${q(s.busca.periodo)}`, `- Idiomas: ${q(s.busca.idiomas)}`, `- Tipos de documento: ${q(s.busca.tipos)}`, `- Busca complementar: ${q(s.busca.complementar)}`, "");
+  L.push("## Seleção", "**Critérios de inclusão:**", q(s.selecao.inclusao), "", "**Critérios de exclusão:**", q(s.selecao.exclusao), "",
+    `- Procedimento: ${q(s.selecao.revisores)}`, `- Concordância: ${kappaTxt() || "—"}${filled(s.selecao.concordancia) ? ". " + s.selecao.concordancia : ""}`, `- Software: ${q(s.selecao.ferramenta)}`, "",
+    "### Fluxo", `- Registros identificados: ${f.ident} (${f.bases.map(b=>b.nome+": "+b.n).join("; ")})`,
+    `- Removidos antes da triagem: ${f.dup+f.auto+f.outros} (duplicados ${f.dup}; automação ${f.auto}; outros ${f.outros})`,
+    `- Triados: ${f.triados}; excluídos na triagem: ${f.excT}`, `- Buscados para leitura: ${f.buscados}; não recuperados: ${f.naoRec}`,
+    `- Avaliados no texto completo: ${f.avaliados}; excluídos: ${f.excE} (${f.motivos.map(m=>(m.motivo||"sem motivo")+": "+num(m.n)).join("; ")||"—"})`,
+    `- Incluídos: ${f.total} (${f.incl} das bases + ${f.compl} da busca complementar)`, "");
+  const b = s.bibliometria;
+  L.push("## Análise bibliométrica", ...(b.faz==="nao" ? ["Não realizada."] :
+    [`- Dados: ${q(b.fonte)}`, `- Software: ${q(b.software.join(", "))}`, `- Desempenho: ${q(b.desempenho.join(", "))}`, `- Mapeamento: ${q(b.mapeamento.join(", "))}`, `- Parâmetros: ${q(b.parametros)}`, "", "**Clusters:**", q(b.clusters), "", "**Achados:**", q(b.achados)]), "");
+  const l = s.lexicometria;
+  L.push("## Análise lexicométrica", ...(l.faz==="nao" ? ["Não realizada."] :
+    [`- Corpus: ${q(l.corpus)} (${num(l.ntextos)} textos)`, `- Preparação: ${q(l.pre)}`, `- Software: ${q(l.software.join(", "))}`, `- Técnicas: ${q(l.tecnicas.join(", "))}`, "", "**Classes:**", q(l.classes), "", "**Interpretação:**", q(l.interpretacao)]), "");
+  const cols = matrixCols();
+  L.push(`## Codificação e síntese (${fwsLabel()})`, "**Livro de códigos:**", q(s.codificacao.codebook), "", "### Matriz de extração",
+    "| " + cols.map(c=>c.label).join(" | ") + " |", "|" + cols.map(()=>"---").join("|") + "|",
+    ...s.codificacao.matriz.filter(r=>Object.values(r).some(filled)).map(r=>"| " + cols.map(c=>String(r[c.k]||"").replace(/\|/g,"\\|").replace(/\n/g," ")).join(" | ") + " |"), "",
+    "### Síntese", ...dimList().map(d=>`**${d.grp} · ${d.label}:** ${q(s.codificacao.sintese[d.k])}`+"\n"), "");
+  L.push("## Agenda de pesquisa (TCCM)", ...[["T","Teoria"],["C","Contexto"],["Ca","Características"],["M","Metodologia"]].flatMap(([k,t])=>[`### ${t}`, `**Estado atual:** ${q(s.agenda[k].atual)}`, "", `**Pesquisas futuras:** ${q(s.agenda[k].futuro)}`, ""]), "**Lacunas:** " + q(s.agenda.lacunas), "");
+  L.push(s.protocolo.tipo==="SPAR"?"## Quadro SPAR-4-SLR":"## Resumo do protocolo", "| Estágio | Subestágio | Conteúdo |", "|---|---|---|", ...sparRows().map(r=>`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,"\\|")} |`), "");
+  const usos = aiUses();
+  L.push("## Registro de uso de IA", "| Etapa | Uso de IA |", "|---|---|", ...STEPS.map(st=>`| ${st.title} | ${({sim:"Sim",nao:"Não"})[s.ia[st.id]?.usou]||"Não respondido"} |`), "");
+  usos.forEach((u,i)=>{ L.push(`### Uso ${i+1}: ${q(u.ferramenta)} (${u.step.title})`, `- Versão: ${q(u.versao)}`, `- Data: ${q(fmtDate(u.data))}`, `- Finalidade: ${q(fin(u.fin)?.pt)}`, `- Classificação: ${u.cor?SEM[u.cor].label:"—"}`, `- Contribuição: ${q(u.descr)}`, `- Uso do resultado: ${q(SAIDA.find(x=>x.k===u.saida)?.pt)}`, `- Dados inseridos: ${q(DADOS.find(x=>x.k===u.dados)?.pt)}`, `- Verificação: ${q(u.verif)}`, `- Responsável: ${q(u.resp)}`, "", "Prompt:", "```", q(u.prompt), "```", ""); });
+  L.push("## Rascunho da metodologia", "", (s.relatorio.metodologia || metodologia(s.relatorio.metLang||"pt")).replace(/^(Metodologia|Methodology)\n\n/,""), "");
+  L.push("## Declaração de uso de IA", "", s.relatorio.declaracao || declaracao(s.relatorio.lang), "");
+  L.push("## Limitações", q(s.relatorio.limitacoes), "", "## Financiamento e apoio", q(s.relatorio.apoio), "");
+  return L.join("\n");
+}
+const csvCell = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+function buildCSV(){
+  const head = ["Etapa","Tipo de IA","Ferramenta","Versão","Plano","Data","Finalidade","Classificação","Contribuição","Prompt","Uso do resultado","Dados inseridos","Salvaguardas","Verificação","Responsável"];
+  const rows = aiUses().map(u => [u.step.title, u.tipo||"IAG", u.ferramenta, u.versao, PLANO.find(x=>x.k===u.plano)?.pt, fmtDate(u.data), fin(u.fin)?.pt, u.cor?SEM[u.cor].label:"", u.descr, u.prompt, SAIDA.find(x=>x.k===u.saida)?.pt, DADOS.find(x=>x.k===u.dados)?.pt, u.salvaguarda, u.verif, u.resp]);
+  STEPS.filter(s=>state.ia[s.id]?.usou==="nao").forEach(s => rows.push([s.title,"","Sem uso de IA","","","","","","","","","","","",""]));
+  return "﻿" + [head, ...rows].map(r => r.map(csvCell).join(";")).join("\r\n");
+}
+function buildMatrixCSV(){
+  const cols = matrixCols();
+  return "﻿" + [cols.map(c=>c.label), ...state.codificacao.matriz.map(r=>cols.map(c=>r[c.k]||""))].map(r=>r.map(csvCell).join(";")).join("\r\n");
+}
+const slug = () => (state.meta.titulo||"revisao").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "revisao";
+
+/* ---------- Planilhas: XLSX e CSV sem bibliotecas externas ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c = 0xFFFFFFFF; for (let i=0;i<u8.length;i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const [name, text] of files){
+    const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer), nb, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nb.length,true); ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer), nb);
+    off += 30 + nb.length + data.length;
+  }
+  const cdSize = central.reduce((a,b)=>a+b.length,0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cdSize,true); end.setUint32(16,off,true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)], out = new Uint8Array(all.reduce((a,b)=>a+b.length,0));
+  let p = 0; for (const a of all){ out.set(a,p); p += a.length; }
+  return out;
+}
+const colLetter = n => { let s = ""; n++; while (n > 0){ const m = (n-1) % 26; s = String.fromCharCode(65+m) + s; n = Math.floor((n-1)/26); } return s; };
+const xmlEsc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+function buildXlsx(rows, sheetName){
+  const widths = rows[0].map((_,j) => Math.min(60, Math.max(12, ...rows.map(r => String(r[j]||"").length + 2))));
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${
+    rows.map((r,i) => `<row r="${i+1}">${r.map((v,j) => `<c r="${colLetter(j)}${i+1}" t="inlineStr"${i===0?' s="1"':""}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  return zipStore([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xmlEsc(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ["xl/worksheets/sheet1.xml", sheet]
+  ]);
+}
+async function unzipEntries(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf); let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) if (dv.getUint32(i,true) === 0x06054b50){ eocd = i; break; }
+  if (eocd < 0) throw new Error("zip");
+  const n = dv.getUint16(eocd+10,true); let p = dv.getUint32(eocd+16,true); const out = {}; const dec = new TextDecoder();
+  for (let k=0;k<n;k++){
+    if (dv.getUint32(p,true) !== 0x02014b50) break;
+    const method = dv.getUint16(p+10,true), size = dv.getUint32(p+20,true), nl = dv.getUint16(p+28,true), el = dv.getUint16(p+30,true), cl = dv.getUint16(p+32,true), lo = dv.getUint32(p+42,true);
+    const name = dec.decode(u8.subarray(p+46, p+46+nl));
+    out[name] = {method, size, lo};
+    p += 46 + nl + el + cl;
+  }
+  out.read = async name => {
+    const e = out[name]; if (!e) return null;
+    const start = e.lo + 30 + dv.getUint16(e.lo+26,true) + dv.getUint16(e.lo+28,true);
+    const data = u8.slice(start, start + e.size);
+    if (e.method === 0) return dec.decode(data);
+    if (e.method === 8){
+      if (typeof DecompressionStream === "undefined") throw new Error("inflate");
+      const ab = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+      return dec.decode(ab);
+    }
+    throw new Error("method");
+  };
+  return out;
+}
+async function readXlsx(buf){
+  const z = await unzipEntries(buf);
+  const P = new DOMParser();
+  let sheetPath = "xl/worksheets/sheet1.xml";
+  try {
+    const wb = P.parseFromString(await z.read("xl/workbook.xml"), "application/xml");
+    const first = wb.getElementsByTagNameNS("*","sheet")[0];
+    const rid = first && (first.getAttribute("r:id") || first.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id"));
+    const rels = P.parseFromString(await z.read("xl/_rels/workbook.xml.rels"), "application/xml");
+    for (const r of rels.getElementsByTagNameNS("*","Relationship")) if (r.getAttribute("Id") === rid){ const t = r.getAttribute("Target").replace(/^\//,""); sheetPath = t.startsWith("xl/") ? t : "xl/" + t; }
+  } catch(e){}
+  const shared = [];
+  const ssTxt = await z.read("xl/sharedStrings.xml");
+  if (ssTxt){ const ss = P.parseFromString(ssTxt, "application/xml"); for (const si of ss.getElementsByTagNameNS("*","si")) shared.push([...si.getElementsByTagNameNS("*","t")].map(t=>t.textContent).join("")); }
+  const shTxt = await z.read(sheetPath); if (!shTxt) throw new Error("sheet");
+  const sh = P.parseFromString(shTxt, "application/xml"); const rows = [];
+  for (const row of sh.getElementsByTagNameNS("*","row")){
+    const ri = parseInt(row.getAttribute("r"),10) - 1; const arr = [];
+    let auto = 0;
+    for (const c of row.getElementsByTagNameNS("*","c")){
+      const ref = c.getAttribute("r"); let ci = auto;
+      if (ref){ const L = ref.match(/^[A-Z]+/)[0]; ci = [...L].reduce((a,ch)=>a*26 + ch.charCodeAt(0)-64, 0) - 1; }
+      auto = ci + 1;
+      const t = c.getAttribute("t"); const v = c.getElementsByTagNameNS("*","v")[0];
+      let val = "";
+      if (t === "s") val = shared[parseInt(v && v.textContent,10)] ?? "";
+      else if (t === "inlineStr") val = [...c.getElementsByTagNameNS("*","t")].map(x=>x.textContent).join("");
+      else val = v ? v.textContent : "";
+      arr[ci] = val;
+    }
+    rows[isNaN(ri) ? rows.length : ri] = Array.from(arr, x => x ?? "");
+  }
+  return Array.from(rows, r => r || []);
+}
+function parseCSV(text){
+  text = text.replace(/^﻿/, "");
+  const firstLine = text.split(/\r?\n/)[0] || "";
+  const counts = {";":(firstLine.match(/;/g)||[]).length, ",":(firstLine.match(/,/g)||[]).length, "\t":(firstLine.match(/\t/g)||[]).length};
+  const sep = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows = []; let row = [], f = "", q = false;
+  for (let i=0;i<text.length;i++){
+    const ch = text[i];
+    if (q){ if (ch === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep){ row.push(f); f = ""; }
+    else if (ch === "\n" || ch === "\r"){ if (ch === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += ch;
+  }
+  if (f !== "" || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+const normH = v => String(v||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s*\(.*?\)\s*/g," ").replace(/^(tccm|imo|ado|6w|livre)\s*[·:-]\s*/,"").replace(/[^a-z0-9]+/g," ").trim();
+function matrixRows(withData){
+  const cols = matrixCols();
+  const head = cols.map(c=>c.label);
+  const body = withData ? state.codificacao.matriz.filter(r=>Object.values(r).some(filled)).map(r=>cols.map(c=>r[c.k]||"")) : [];
+  return [head, ...body];
+}
+let pendingImport = null;
+async function importMatrix(file){
+  if (!file) return;
+  let rows;
+  try {
+    if (/\.xlsx$/i.test(file.name)) rows = await readXlsx(await file.arrayBuffer());
+    else rows = parseCSV(await file.text());
+  } catch(e){
+    modal(`<h2>Não foi possível ler a planilha</h2><p>Salve o arquivo como .xlsx ou como .csv e tente de novo. Se o problema continuar, use o modelo baixado por aqui.</p><div class="row-actions"><button class="btn" data-action="close">Fechar</button></div>`); return;
+  }
+  rows = rows.filter(r => r && r.some(v => String(v).trim() !== ""));
+  if (rows.length < 2){ modal(`<h2>Planilha sem dados</h2><p>A primeira linha deve ter os nomes das colunas e as linhas seguintes, um estudo cada.</p><div class="row-actions"><button class="btn" data-action="close">Fechar</button></div>`); return; }
+  const cols = matrixCols(); const head = rows[0];
+  const map = head.map(h => { const n = normH(h); const c = cols.find(c => normH(c.label) === n || c.k === n || normH(c.k) === n); return c ? c.k : null; });
+  const ok = head.filter((_,i)=>map[i]), ign = head.filter((h,i)=>!map[i] && String(h).trim());
+  if (!ok.length){ modal(`<h2>Nenhuma coluna reconhecida</h2><p>Os nomes das colunas precisam ser iguais aos da matriz: ${esc(cols.map(c=>c.label).join(", "))}. Baixe o modelo para começar com as colunas certas.</p><div class="row-actions"><button class="btn" data-action="close">Fechar</button></div>`); return; }
+  pendingImport = rows.slice(1).map(r => { const o = {}; map.forEach((k,i) => { if (k && String(r[i]??"").trim() !== "") o[k] = String(r[i]).trim(); }); return o; }).filter(o => Object.keys(o).length);
+  modal(`<h2>Importar ${pendingImport.length} estudo(s)?</h2>
+    <p>Colunas reconhecidas: ${esc(ok.join(", "))}.</p>
+    ${ign.length?`<p class="hint">Colunas ignoradas, porque não existem na matriz: ${esc(ign.join(", "))}.</p>`:""}
+    <div class="row-actions"><button class="btn btn-primary" data-action="imp-append">Adicionar à matriz</button><button class="btn" data-action="imp-replace">Substituir a matriz</button><button class="btn btn-ghost" data-action="close">Cancelar</button></div>`);
+}
+
+/* ---------- Downloads, cópia, modal ---------- */
+async function getDownloads(){
+  try { if (window.claude && typeof window.claude.use === "function") return await window.claude.use("downloads"); } catch(e){}
+  return null;
+}
+/* ---------- Referências (APA 7 e ABNT NBR 6023:2018) ---------- */
+const REFS = {
+  denyer: {apa:"Denyer, D., Tranfield, D., & van Aken, J. E. (2008). Developing design propositions through research synthesis. Organization Studies, 29(3), 393–413. https://doi.org/10.1177/0170840607088020",
+    abnt:"DENYER, D.; TRANFIELD, D.; VAN AKEN, J. E. Developing design propositions through research synthesis. Organization Studies, v. 29, n. 3, p. 393-413, 2008. DOI: 10.1177/0170840607088020."},
+  booth: {apa:"Booth, A. (2006). Clear and present questions: Formulating questions for evidence based practice. Library Hi Tech, 24(3), 355–368. https://doi.org/10.1108/07378830610692127",
+    abnt:"BOOTH, A. Clear and present questions: formulating questions for evidence based practice. Library Hi Tech, v. 24, n. 3, p. 355-368, 2006. DOI: 10.1108/07378830610692127."},
+  page: {apa:"Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71",
+    abnt:"PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ, v. 372, n71, 2021. DOI: 10.1136/bmj.n71."},
+  spar: {apa:"Paul, J., Lim, W. M., O’Cass, A., Hao, A. W., & Bresciani, S. (2021). Scientific procedures and rationales for systematic literature reviews (SPAR-4-SLR). International Journal of Consumer Studies, 45(4), O1–O16. https://doi.org/10.1111/ijcs.12695",
+    abnt:"PAUL, J. et al. Scientific procedures and rationales for systematic literature reviews (SPAR-4-SLR). International Journal of Consumer Studies, v. 45, n. 4, p. O1-O16, 2021. DOI: 10.1111/ijcs.12695."},
+  cohen: {apa:"Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46. https://doi.org/10.1177/001316446002000104",
+    abnt:"COHEN, J. A coefficient of agreement for nominal scales. Educational and Psychological Measurement, v. 20, n. 1, p. 37-46, 1960. DOI: 10.1177/001316446002000104."},
+  landis: {apa:"Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1), 159–174. https://doi.org/10.2307/2529310",
+    abnt:"LANDIS, J. R.; KOCH, G. G. The measurement of observer agreement for categorical data. Biometrics, v. 33, n. 1, p. 159-174, 1977. DOI: 10.2307/2529310."},
+  donthu: {apa:"Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An overview and guidelines. Journal of Business Research, 133, 285–296. https://doi.org/10.1016/j.jbusres.2021.04.070",
+    abnt:"DONTHU, N. et al. How to conduct a bibliometric analysis: an overview and guidelines. Journal of Business Research, v. 133, p. 285-296, 2021. DOI: 10.1016/j.jbusres.2021.04.070."},
+  aria: {apa:"Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007",
+    abnt:"ARIA, M.; CUCCURULLO, C. bibliometrix: an R-tool for comprehensive science mapping analysis. Journal of Informetrics, v. 11, n. 4, p. 959-975, 2017. DOI: 10.1016/j.joi.2017.08.007."},
+  script: {apa:"Raposo, L. (2026). Script completo para análise bibliométrica no R com Bibliometrix [Software]. Zenodo. https://doi.org/10.5281/zenodo.23069611",
+    abnt:"RAPOSO, L. Script completo para análise bibliométrica no R com Bibliometrix. [S. l.]: Zenodo, 2026. Software. DOI: 10.5281/zenodo.23069611. Disponível em: https://github.com/lararaposo/bibliometria_compilacao-e-exportacao. Acesso em: {hoje}.",
+    obs:"Informe a versão do script que você usou."},
+  vos: {apa:"van Eck, N. J., & Waltman, L. (2010). Software survey: VOSviewer, a computer program for bibliometric mapping. Scientometrics, 84(2), 523–538. https://doi.org/10.1007/s11192-009-0146-3",
+    abnt:"VAN ECK, N. J.; WALTMAN, L. Software survey: VOSviewer, a computer program for bibliometric mapping. Scientometrics, v. 84, n. 2, p. 523-538, 2010. DOI: 10.1007/s11192-009-0146-3."},
+  citespace: {apa:"Chen, C. (2006). CiteSpace II: Detecting and visualizing emerging trends and transient patterns in scientific literature. Journal of the American Society for Information Science and Technology, 57(3), 359–377. https://doi.org/10.1002/asi.20317",
+    abnt:"CHEN, C. CiteSpace II: detecting and visualizing emerging trends and transient patterns in scientific literature. Journal of the American Society for Information Science and Technology, v. 57, n. 3, p. 359-377, 2006. DOI: 10.1002/asi.20317."},
+  gephi: {apa:"Bastian, M., Heymann, S., & Jacomy, M. (2009). Gephi: An open source software for exploring and manipulating networks. Proceedings of the International AAAI Conference on Web and Social Media, 3(1), 361–362. https://doi.org/10.1609/icwsm.v3i1.13937",
+    abnt:"BASTIAN, M.; HEYMANN, S.; JACOMY, M. Gephi: an open source software for exploring and manipulating networks. Proceedings of the International AAAI Conference on Web and Social Media, v. 3, n. 1, p. 361-362, 2009. DOI: 10.1609/icwsm.v3i1.13937."},
+  camargo: {apa:"Camargo, B. V., & Justo, A. M. (2013). IRAMUTEQ: Um software gratuito para análise de dados textuais. Temas em Psicologia, 21(2), 513–518. https://doi.org/10.9788/TP2013.2-16",
+    abnt:"CAMARGO, B. V.; JUSTO, A. M. IRAMUTEQ: um software gratuito para análise de dados textuais. Temas em Psicologia, v. 21, n. 2, p. 513-518, 2013. DOI: 10.9788/TP2013.2-16."},
+  reinert: {apa:"Reinert, M. (1990). Alceste, une méthodologie d’analyse des données textuelles et une application: Aurélia de Gérard de Nerval. Bulletin de Méthodologie Sociologique, 26(1), 24–54. https://doi.org/10.1177/075910639002600103",
+    abnt:"REINERT, M. Alceste, une méthodologie d’analyse des données textuelles et une application: Aurélia de Gérard de Nerval. Bulletin de Méthodologie Sociologique, v. 26, n. 1, p. 24-54, 1990. DOI: 10.1177/075910639002600103."},
+  quanteda: {apa:"Benoit, K., Watanabe, K., Wang, H., Nulty, P., Obeng, A., Müller, S., & Matsuo, A. (2018). quanteda: An R package for the quantitative analysis of textual data. Journal of Open Source Software, 3(30), 774. https://doi.org/10.21105/joss.00774",
+    abnt:"BENOIT, K. et al. quanteda: an R package for the quantitative analysis of textual data. Journal of Open Source Software, v. 3, n. 30, p. 774, 2018. DOI: 10.21105/joss.00774."},
+  tidytext: {apa:"Silge, J., & Robinson, D. (2016). tidytext: Text mining and analysis using tidy data principles in R. Journal of Open Source Software, 1(3), 37. https://doi.org/10.21105/joss.00037",
+    abnt:"SILGE, J.; ROBINSON, D. tidytext: text mining and analysis using tidy data principles in R. Journal of Open Source Software, v. 1, n. 3, p. 37, 2016. DOI: 10.21105/joss.00037."},
+  ilgen: {apa:"Ilgen, D. R., Hollenbeck, J. R., Johnson, M., & Jundt, D. (2005). Teams in organizations: From input-process-output models to IMOI models. Annual Review of Psychology, 56, 517–543. https://doi.org/10.1146/annurev.psych.56.091103.070250",
+    abnt:"ILGEN, D. R. et al. Teams in organizations: from input-process-output models to IMOI models. Annual Review of Psychology, v. 56, p. 517-543, 2005. DOI: 10.1146/annurev.psych.56.091103.070250."},
+  benito: {apa:"Paul, J., & Benito, G. R. G. (2018). A review of research on outward foreign direct investment from emerging countries, including China: What do we know, how do we know and where should we be heading? Asia Pacific Business Review, 24(1), 90–115. https://doi.org/10.1080/13602381.2017.1357316",
+    abnt:"PAUL, J.; BENITO, G. R. G. A review of research on outward foreign direct investment from emerging countries, including China: what do we know, how do we know and where should we be heading? Asia Pacific Business Review, v. 24, n. 1, p. 90-115, 2018. DOI: 10.1080/13602381.2017.1357316."},
+  callahan: {apa:"Callahan, J. L. (2014). Writing literature reviews: A reprise and update. Human Resource Development Review, 13(3), 271–275. https://doi.org/10.1177/1534484314536705",
+    abnt:"CALLAHAN, J. L. Writing literature reviews: a reprise and update. Human Resource Development Review, v. 13, n. 3, p. 271-275, 2014. DOI: 10.1177/1534484314536705."},
+  tccm: {apa:"Paul, J., & Rosado-Serrano, A. (2019). Gradual internationalization vs born-global/international new venture models: A review and research agenda. International Marketing Review, 36(6), 830–858. https://doi.org/10.1108/IMR-10-2018-0280",
+    abnt:"PAUL, J.; ROSADO-SERRANO, A. Gradual internationalization vs born-global/international new venture models: a review and research agenda. International Marketing Review, v. 36, n. 6, p. 830-858, 2019. DOI: 10.1108/IMR-10-2018-0280."},
+  cnpq: {apa:"Conselho Nacional de Desenvolvimento Científico e Tecnológico. (2026). Portaria CNPq nº 3.004, de 16 de novembro de 2026. Institui diretrizes para o uso de modelos de Inteligência Artificial Generativa - IAG e Inteligência Preditiva - IAP na pesquisa científica apoiada pelo CNPq. Diário Oficial da União, 217-A(Seção 1, Extra A), 1.",
+    abnt:"BRASIL. Conselho Nacional de Desenvolvimento Científico e Tecnológico. Portaria CNPq nº 3.004, de 16 de novembro de 2026. Institui diretrizes para o uso de modelos de Inteligência Artificial Generativa - IAG e Inteligência Preditiva - IAP na pesquisa científica apoiada pelo CNPq. Diário Oficial da União: seção 1, Brasília, DF, ed. 217-A, extra A, p. 1, 18 nov. 2026."},
+  springer: {apa:"Springer Nature. (s.d.). AI guidance for researchers, editors and reviewers. Recuperado em {hojeApa}, de https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers",
+    abnt:"SPRINGER NATURE. AI guidance for researchers, editors and reviewers. [S. l.]: Springer Nature, [2026]. Disponível em: https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers. Acesso em: {hoje}."}
+};
+const MESES_ABNT = ["jan.","fev.","mar.","abr.","maio","jun.","jul.","ago.","set.","out.","nov.","dez."];
+const MESES_PT = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const dAbnt = iso => { const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} ${MESES_ABNT[+m[2]-1]} ${m[1]}` : ""; };
+const dApa = iso => { const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} de ${MESES_PT[+m[2]-1]} de ${m[1]}` : ""; };
+const IA_ORG = [[/chatgpt|gpt|openai|dall/i,"OpenAI","https://chatgpt.com/"],[/claude|anthropic/i,"Anthropic","https://claude.ai/"],[/notebooklm/i,"Google","https://notebooklm.google.com/"],
+  [/gemini|bard/i,"Google","https://gemini.google.com/"],[/copilot/i,"Microsoft","https://copilot.microsoft.com/"],[/deepl/i,"DeepL","https://www.deepl.com/"],
+  [/elicit/i,"Elicit","https://elicit.com/"],[/consensus/i,"Consensus","https://consensus.app/"],[/scite/i,"Scite","https://scite.ai/"],[/perplexity/i,"Perplexity AI","https://www.perplexity.ai/"],
+  [/asreview/i,"ASReview","https://asreview.nl/"],[/rayyan/i,"Rayyan","https://www.rayyan.ai/"],[/llama|meta ai/i,"Meta","https://www.meta.ai/"],[/mistral|le chat/i,"Mistral AI","https://chat.mistral.ai/"]];
+function refKeys(){
+  const s = state, k = [];
+  if (s.pergunta.fw === "CIMO") k.push("denyer");
+  if (s.pergunta.fw === "SPICE") k.push("booth");
+  k.push(s.protocolo.tipo === "SPAR" ? "spar" : "page");
+  if (kappa()) k.push("cohen","landis");
+  if (s.bibliometria.faz !== "nao"){
+    const sw = (s.bibliometria.software||[]).join(" | ");
+    if (filled(s.bibliometria.software) || filled(s.bibliometria.desempenho) || filled(s.bibliometria.mapeamento)) k.push("donthu");
+    if (/Script/.test(sw)) k.push("script","aria");
+    if (/Bibliometrix/.test(sw)) k.push("aria");
+    if (/VOSviewer/.test(sw)) k.push("vos");
+    if (/CiteSpace/.test(sw)) k.push("citespace");
+    if (/Gephi/.test(sw)) k.push("gephi");
+  }
+  if (s.lexicometria.faz !== "nao"){
+    const sw = (s.lexicometria.software||[]).join(" | ");
+    if (/IRaMuTeQ/.test(sw)) k.push("camargo");
+    if ((s.lexicometria.tecnicas||[]).some(t => /Reinert/.test(t))) k.push("reinert");
+    if (/quanteda/.test(sw)) k.push("quanteda","tidytext");
+  }
+  if (!semFwCod()){ const f = s.codificacao.fws; if (f.includes("IMO")) k.push("ilgen"); if (f.includes("ADO")) k.push("benito"); if (f.includes("6W")) k.push("callahan"); }
+  const ag = s.agenda || {};
+  if (["T","C","Ca","M"].some(x => ag[x] && (filled(ag[x].atual) || filled(ag[x].futuro)))) k.push("tccm");
+  k.push("cnpq","springer");
+  return [...new Set(k)];
+}
+function iaRefs(fmt){
+  const seen = new Map();
+  aiUses().forEach(u => {
+    const nome = String(u.ferramenta||"").trim(); if (!nome) return;
+    const key = (nome + "|" + (u.versao||"")).toLowerCase();
+    if (!seen.has(key) || String(u.data||"") > String(seen.get(key).data||"")) seen.set(key, u);
+  });
+  return [...seen.values()].map(u => {
+    const nome = u.ferramenta.trim(), ver = String(u.versao||"").trim();
+    const hit = IA_ORG.find(r => r[0].test(nome));
+    const org = hit ? hit[1] : "[CONFERIR empresa]", url = hit ? hit[2] : "[CONFERIR URL]";
+    const ano = (String(u.data||"").match(/^\d{4}/)||["s.d."])[0];
+    const acesso = dAbnt(u.data) || "[data de uso]";
+    return fmt === "apa"
+      ? `${org}. (${ano}). ${nome}${ver ? ` (${ver})` : ""} [Ferramenta de inteligência artificial]. ${url}`
+      : `${org.toUpperCase()}. ${nome}.${ver ? ` Versão: ${ver}.` : ""} [S. l.]: ${org}, ${ano === "s.d." ? "[20--]" : ano}. Ferramenta de inteligência artificial. Disponível em: ${url}. Acesso em: ${acesso}.`;
+  });
+}
+function buildRefs(fmt){
+  const hoje = today(), sub = t => t.replace("{hoje}", dAbnt(hoje)).replace("{hojeApa}", dApa(hoje));
+  const norm = t => { t = t.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&\s*/g,""); return (fmt === "apa" ? t.replace(/^van /i,"") : t).toLowerCase(); };
+  const keys = refKeys();
+  const lista = keys.map(k => sub(REFS[k][fmt]) + (REFS[k].obs ? ` [${REFS[k].obs}]` : "")).concat(iaRefs(fmt))
+    .sort((a,b) => norm(a).localeCompare(norm(b), "pt"));
+  const titulo = fmt === "apa" ? "REFERÊNCIAS (APA, 7ª edição)" : "REFERÊNCIAS (ABNT NBR 6023:2018)";
+  const nota = [
+    "Lista gerada pela Trilha da Revisão Sistemática com os métodos, softwares e ferramentas de IA escolhidos no projeto.",
+    "Confira cada referência antes de submeter: a formatação final (itálico, negrito, recuo) deve ser feita no editor de texto.",
+    fmt === "apa" ? "Em APA, o título do periódico e o volume vão em itálico." : "Em ABNT, o título do periódico vai em negrito.",
+    "Trechos [CONFERIR] indicam dados que a ferramenta não conseguiu confirmar na fonte original."];
+  return [titulo, "", ...nota, "", ...lista.flatMap(l => [l, ""])].join("\r\n").trim() + "\r\n";
+}
+function mdToTxt(md){
+  return String(md||"").split("\n").map(l => {
+    let h = l.match(/^(#{1,6})\s+(.*)$/);
+    if (h) return h[1].length <= 2 ? h[2].toUpperCase() : h[2];
+    if (/^\s*\|?\s*:?-{3,}/.test(l) && /^[\s|:\-]+$/.test(l)) return null;
+    if (/^\s*\|.*\|\s*$/.test(l)) l = l.trim().replace(/^\|\s*|\s*\|$/g,"").split(/\s*\|\s*/).join("  |  ");
+    if (/^\s*(---|\*\*\*)\s*$/.test(l)) return "";
+    return l.replace(/\*\*(.+?)\*\*/g,"$1").replace(/(^|[\s(])[*_](\S[^*_]*?)[*_](?=[\s).,;:!?]|$)/g,"$1$2")
+            .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,"$1 ($2)").replace(/`([^`]+)`/g,"$1").replace(/^>\s?/,"");
+  }).filter(l => l !== null).map(l => l.replace(/\s+$/,"")).join("\r\n");
+}
+async function offerFile(name, text){
+  const bin = typeof text !== "string";
+  const d = await getDownloads();
+  if (d){
+    try { await d.save({filename:name, data:text}); toast("Arquivo pronto: " + name); return; }
+    catch(e){
+      const c = e && e.code;
+      if (c === "declined") { toast("Download cancelado."); return; }
+      if (c === "rate_limited") { toast("Já há um download aguardando confirmação. Tente de novo em instantes."); return; }
+    }
+    if (bin) { toast("Não foi possível baixar o arquivo aqui. Tente o modelo em .csv."); return; }
+    showText(name, text); return;
+  }
+  if (!window.claude){
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type: bin ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "text/plain;charset=utf-8"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; } catch(e){}
+  }
+  if (bin) { toast("Não foi possível baixar o arquivo aqui. Tente o modelo em .csv."); return; }
+  showText(name, text);
+}
+function modal(html){
+  closeModal();
+  const back = document.createElement("div"); back.className = "modal-back"; back.id = "modal";
+  back.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  back.addEventListener("click", e => { if (e.target === back) closeModal(); });
+  document.body.appendChild(back);
+  const f = back.querySelector("button, textarea"); f && f.focus();
+}
+function closeModal(){ const m = $("#modal"); m && m.remove(); }
+function showText(name, text){
+  modal(`<h2>${esc(name)}</h2><p class="sec-sub">Não foi possível baixar o arquivo nesta visualização. Copie o conteúdo e cole em um arquivo com esse nome.</p>
+    <textarea id="modal-text" readonly>${esc(text)}</textarea>
+    <div class="row-actions"><button class="btn btn-primary" data-action="copy-modal">Copiar</button><button class="btn" data-action="close">Fechar</button></div>`);
+}
+function copy(text, ta){
+  const done = () => toast("Copiado.");
+  const fallback = () => { if (ta){ ta.focus(); ta.select(); } toast("Texto selecionado. Use Ctrl+C ou Cmd+C para copiar."); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+}
+function copyPre(pre){
+  const t = pre.textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const w = getSelection(); w.removeAllRanges(); w.addRange(r); toast("Prompt selecionado. Use Ctrl+C ou Cmd+C para copiar."); };
+  try { navigator.clipboard.writeText(t).then(() => toast("Prompt copiado."), sel); } catch(e){ sel(); }
+}
+let toastT;
+function toast(msg){
+  let t = $("#toast"); if (!t){ t = document.createElement("div"); t.id="toast"; t.className="toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>{ t.hidden = true; }, 3200);
+}
+function confirmBox(title, msg, okLabel, onOk){
+  modal(`<h2>${esc(title)}</h2><p>${msg}</p><div class="row-actions"><button class="btn btn-primary" id="ok-btn">${esc(okLabel)}</button><button class="btn" data-action="close">Cancelar</button></div>`);
+  $("#ok-btn").addEventListener("click", () => { closeModal(); onOk(); });
+}
+
+/* ---------- Exemplo ---------- */
+function exemplo(){
+  const s = blank();
+  s.exemplo = true;
+  s.meta = {titulo:"Influenciadores virtuais e comportamento do consumidor", autores:"Autora A, Autor B", area:"Administração, Marketing", inicio:"2026-08-04",
+    objetivo:"Mapear como influenciadores virtuais afetam respostas do consumidor e propor uma agenda de pesquisa.", responsavelIA:"AA"};
+  s.pergunta = {fw:"CIMO", campos:{C:"Consumidores em redes sociais visuais (Instagram, TikTok)", I:"Endosso de marcas por influenciadores virtuais (CGI)", M:"Credibilidade percebida, relação parassocial e antropomorfismo", O:"Atitude em relação à marca, engajamento e intenção de compra"},
+    texto:"Em redes sociais visuais, por meio de quais mecanismos o endosso de marcas por influenciadores virtuais afeta a atitude, o engajamento e a intenção de compra dos consumidores?",
+    objetivos:"Identificar as teorias usadas\nMapear antecedentes, mediadores e resultados\nPropor agenda com TCCM"};
+  s.protocolo = {tipo:"SPAR", registro:"osf", registroId:"osf.io/xxxxx (exemplo)", justificativa:"Protocolo desenhado para revisões em administração e marketing.", dominio:"Marketing de influência com agentes virtuais", tipoFonte:"Artigos revisados por pares", qualidadeFonte:"Periódicos ABS/AJG 2 ou superior", equipe:"AA e AB triam de forma independente; divergências resolvidas em reunião"};
+  s.busca = {bases:[
+    {nome:"Scopus", data:"2026-08-18", n:"412", campos:"TITLE-ABS-KEY; artigos; inglês; 2016–2026", string:'("virtual influencer*" OR "CGI influencer*" OR "digital human*") AND (consumer* OR brand* OR purchase*)'},
+    {nome:"Web of Science", data:"2026-08-18", n:"287", campos:"TS; artigos; inglês; 2016–2026", string:'TS=(("virtual influencer*" OR "CGI influencer*" OR "digital human*") AND (consumer* OR brand* OR purchase*))'}],
+    periodo:"2016 a agosto de 2026", idiomas:"Inglês", tipos:"Artigos", complementar:"Snowballing para trás nos estudos incluídos"};
+  s.selecao = {inclusao:"Estudos empíricos sobre influenciadores virtuais\nResposta do consumidor como variável estudada", exclusao:"Editoriais e resenhas\nEstudos sobre chatbots sem persona de influenciador\nTrabalhos fora da área de negócios",
+    n:{dup:"231", auto:"0", outros:"6", excTriagem:"371", naoRec:"3", complementar:"4"},
+    motivos:[{motivo:"Não trata de influenciadores virtuais", n:"30"},{motivo:"Sem variável de resposta do consumidor", n:"15"},{motivo:"Estudo conceitual", n:"8"}],
+    revisores:"Dois revisores independentes", concordancia:"Divergências resolvidas em reunião", ferramenta:"Rayyan", kappa:{a:"88",b:"9",c:"6",d:"359"}};
+  s.bibliometria = {faz:"sim", justificativa:"", fonte:"Scopus, exportação .bib", software:["Bibliometrix / Biblioshiny","VOSviewer"], desempenho:["Produção anual","Periódicos","Artigos mais citados"], mapeamento:["Cocitação","Coocorrência de palavras"], parametros:"Mínimo de 5 coocorrências; normalização por associação", clusters:"Cluster 1: credibilidade e autenticidade\nCluster 2: antropomorfismo e vale da estranheza\nCluster 3: engajamento e métricas de rede", achados:"Produção concentrada a partir de 2021. Três periódicos respondem por 40% dos estudos."};
+  s.lexicometria = {faz:"sim", justificativa:"", corpus:"titres", ntextos:"39", pre:"Corpus em inglês; lematização; termos compostos unidos (virtual_influencer, purchase_intention)", software:["IRaMuTeQ"], tecnicas:["Classificação hierárquica descendente (Reinert)","Análise de similitude"], classes:"Classe 1 (34%): confiança e credibilidade\nClasse 2 (28%): aparência humana\nClasse 3 (38%): engajamento e compra", interpretacao:"As classes reforçam os clusters bibliométricos e sugerem pouca atenção a resultados de longo prazo."};
+  s.codificacao = {fws:["IMO"], codebook:"Credibilidade: percepção de que a fonte é confiável e especialista.\nAntropomorfismo: grau em que o influenciador parece humano.",
+    matriz:[
+      {estudo:"Estudo A (2022) [fictício]", teoria:"Teoria da credibilidade da fonte", contexto:"EUA; Instagram", metodo:"Experimento", imo_i:"Tipo de influenciador (virtual vs. humano)", imo_m:"Credibilidade", imo_o:"Intenção de compra"},
+      {estudo:"Estudo B (2023) [fictício]", teoria:"Interação parassocial", contexto:"China; Weibo", metodo:"Survey; PLS-SEM", imo_i:"Antropomorfismo", imo_m:"Relação parassocial", imo_o:"Engajamento"},
+      {estudo:"Estudo C (2024) [fictício]", teoria:"Teoria da credibilidade da fonte; Vale da estranheza", contexto:"Coreia do Sul; Instagram", metodo:"Experimento", imo_i:"Realismo visual", imo_m:"Estranheza percebida", imo_o:"Atitude em relação à marca"}],
+    sintese:{imo_i:"Os inputs mais estudados são o tipo de influenciador e o realismo visual.", imo_m:"Credibilidade e relação parassocial dominam como mediadores.", imo_o:"Predominam intenção de compra e engajamento, medidos no curto prazo."}};
+  s.agenda = {T:{atual:"Predomínio da teoria da credibilidade da fonte.", futuro:"Como a teoria da mente percebida explica a confiança em influenciadores virtuais?"},
+    C:{atual:"Estudos concentrados na Ásia e nos EUA.", futuro:"Os efeitos se mantêm em mercados latino-americanos?"},
+    Ca:{atual:"Foco em credibilidade e intenção de compra.", futuro:"Qual o efeito da divulgação de que o influenciador é gerado por IA?"},
+    M:{atual:"Experimentos e surveys transversais.", futuro:"Estudos longitudinais e com dados comportamentais de plataformas."}, lacunas:"Poucos estudos em mercados emergentes e quase nenhum com resultados de longo prazo."};
+  s.relatorio = {lang:"pt", promptsOnde:"suplementar", limitacoes:"Busca restrita a duas bases e a artigos em inglês.", apoio:"Sem financiamento específico (exemplo).", declaracao:""};
+  s.ia = {
+    inicio:{usou:"nao"}, protocolo:{usou:"nao"}, pergunta:{usou:"nao"},
+    busca:{usou:"sim", usos:[{ferramenta:"ChatGPT", versao:"modelo padrão do plano pago, ago. 2026", data:"2026-08-15", fin:"palavras", cor:"verde", descr:"Sugeriu 14 sinônimos para influenciador virtual; 4 entraram na string.", prompt:"Liste sinônimos e termos relacionados a 'virtual influencer' usados na literatura de marketing. Indique se o termo é comum em títulos de artigos.", saida:"parcial", dados:"publico", verif:"Cada termo foi testado na Scopus; mantivemos só os que retornaram registros pertinentes.", resp:"AA"}]},
+    selecao:{usou:"sim", usos:[{ferramenta:"Rayyan (recursos de IA)", versao:"versão web, agosto de 2026", data:"2026-08-22", fin:"triagem", cor:"ambar", descr:"Priorizou registros por relevância prevista. Nenhum registro foi excluído automaticamente.", prompt:"Não se aplica (classificador da ferramenta treinado com 50 decisões manuais).", saida:"parcial", dados:"metadados", verif:"Todos os 462 registros foram lidos pelos dois revisores; a IA só definiu a ordem de leitura.", resp:"AA, AB"}]},
+    bibliometria:{usou:"nao"}, lexicometria:{usou:"nao"},
+    codificacao:{usou:"sim", usos:[{ferramenta:"Claude", versao:"modelo padrão, set. 2026", data:"2026-09-10", fin:"codificacao", cor:"ambar", descr:"Sugeriu códigos IMO a partir dos resumos de 39 estudos.", prompt:"A partir do resumo abaixo, identifique input, mediadores e outcomes estudados. Responda em tabela e cite o trecho do resumo que justifica cada código.", saida:"parcial", dados:"metadados", verif:"Os autores codificaram todos os estudos de forma independente; a sugestão da IA coincidiu em 31 de 39 casos e as divergências foram resolvidas pela leitura do texto completo.", resp:"AB"}]},
+    agenda:{usou:"nao"}, relatorio:{usou:"sim", usos:[{ferramenta:"DeepL", versao:"DeepL Pro", data:"2026-10-02", fin:"traducao", cor:"verde", descr:"Tradução do manuscrito para o inglês.", prompt:"Não se aplica (tradução automática).", saida:"integral", dados:"proprios", verif:"Revisão integral da tradução pelos autores.", resp:"AA"}]}
+  };
+  return s;
+}
+
+/* ---------- Navegação e render ---------- */
+
+const HOME_DESC = {inicio:"Título, autoria, área e objetivo da revisão."};
+function homeHTML(){
+  const temProjeto = !state.exemplo && ([state.meta.titulo, state.meta.autores, state.meta.objetivo, state.pergunta.texto].some(filled) || Object.values(state.ia||{}).some(b => b && b.usou));
+  const ctas = `<div class="home-cta">
+      <button class="btn btn-primary" ${state.exemplo ? 'data-action="novo"' : 'data-action="go" data-to="inicio"'}>${temProjeto ? "Continuar meu projeto" : "Começar meu projeto"} →</button>
+      <button class="btn" data-action="exemplo">Ver um projeto de exemplo</button>
+      <button class="btn btn-ghost" data-action="importar">Abrir backup</button>
+    </div>`;
+  return `<div class="home">
+  <section class="home-hero">
+    <div class="eyebrow"><span>Ferramenta gratuita · funciona no navegador</span></div>
+    <h1>Revisão de literatura, etapa por etapa, com registro do uso de IA</h1>
+    <p class="lead">A Trilha conduz sua revisão da pergunta de pesquisa à agenda de pesquisa. Em cada etapa, ela explica o que fazer, mostra como a IA pode ajudar de forma ética e registra cada uso para a declaração final.</p>
+    <p class="credit">Ferramenta do curso <i>Uso de IA em revisões sistemáticas da literatura: aplicações, limites e boas práticas na pesquisa científica</i>, Prof. Larissa Raposo.</p>
+    ${ctas}
+    ${temProjeto ? `<p class="home-continue">Há um projeto salvo neste navegador${filled(state.meta.titulo) ? `: <b>${esc(state.meta.titulo)}</b>` : ""}.</p>` : ""}
+  </section>
+
+  <section class="card stack">
+    <h2>Como usar o passo a passo</h2>
+    <ol class="home-how">
+      <li><b>Siga as etapas</b>Preencha na ordem, da pergunta ao relatório. Você pode voltar a qualquer etapa pelo menu lateral.</li>
+      <li><b>Registre a IA</b>Ao fim de cada etapa, responda se usou IA. Se usou, registre o uso. Se não usou, marque “Não” e siga.</li>
+      <li><b>Baixe os arquivos</b>Na última etapa, baixe o relatório, o rascunho da metodologia, a declaração de uso de IA e as referências.</li>
+    </ol>
+  </section>
+
+  <section class="card stack">
+    <h2>As dez etapas</h2>
+    <ol class="home-steps">
+      ${STEPS.map((x,i) => `<li><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${esc(x.title)}</b><span class="d">${esc(HOME_DESC[x.id] || INTRO[x.id] || "")}</span></span></li>`).join("")}
+    </ol>
+  </section>
+
+  <div class="home-two">
+    <section class="card stack">
+      <h2>Como a IA pode ajudar</h2>
+      <p>Cada etapa tem um guia com o que a IA pode fazer, prompts prontos para copiar, links para as ferramentas e o que deve continuar com você. A IA apoia o trabalho, mas as decisões e a verificação são suas.</p>
+    </section>
+    <section class="card stack">
+      <h2>O que registrar</h2>
+      <p>Para cada uso de IA, a Trilha pede:</p>
+      <ul class="home-fields"><li>Tipo de IA</li><li>Ferramenta</li><li>Versão</li><li>Data</li><li>Finalidade</li><li>Prompt</li><li>Dados inseridos</li><li>Verificação</li></ul>
+      <p class="hint">Campos baseados na Portaria CNPq nº 3.004/2026 e nas orientações da Springer Nature. Todo uso de IA generativa deve ser declarado, inclusive os de cor verde.</p>
+    </section>
+  </div>
+
+  <section class="card stack">
+    <h2>Semáforo de usos de IA</h2>
+    <p class="sec-sub">Cada uso registrado recebe uma cor. A ferramenta sugere a cor pela finalidade, e você pode ajustar.</p>
+    <div class="stack" style="gap:8px">
+      ${["verde","ambar","vermelho"].map(c=>`<div class="callout ${c==="ambar"?"amber":c==="verde"?"green":"red"}"><span><span class="sem ${c}">${SEM[c].label}</span><br>${SEM[c].desc}<br><span class="hint">Ex.: ${esc(FINS.filter(f=>f.cor===c).slice(0,2).map(f=>f.pt.charAt(0).toLowerCase()+f.pt.slice(1)).join("; "))}.</span></span></div>`).join("")}
+    </div>
+    ${SEM_FONTE}
+  </section>
+
+  <div class="callout accent"><span><b>Seus dados não saem deste navegador.</b> Nada é enviado a servidores. O progresso fica salvo neste computador e neste navegador. Para trocar de computador ou guardar uma cópia, use <b>Backup (.json)</b> no topo da página.</span></div>
+
+  <section class="card home-final">
+    <h2>Vamos começar?</h2>
+    <p>Comece pelos dados do projeto. Se quiser ver antes como fica uma revisão preenchida, abra o projeto de exemplo, com dados fictícios.</p>
+    ${ctas}
+  </section>
+</div>`;
+}
+function current(){ const h = location.hash.slice(1); return STEPS.some(s=>s.id===h) ? h : "home"; }
+function renderNav(){
+  const cur = current();
+  $("#steps").innerHTML = STEPS.map((s,i) => {
+    const ia = state.ia[s.id]?.usou; const red = (state.ia[s.id]?.usos||[]).some(u=>u.cor==="vermelho") && ia==="sim";
+    return `<li><a class="step-link" href="#${s.id}"${s.id===cur?' aria-current="step"':""}>
+      <span class="step-num">${String(i+1).padStart(2,"0")}</span><span class="step-title">${esc(s.title)}</span>
+      <span class="ia-flag ${red?"red":ia||""}">IA: ${ia==="sim"?"sim":ia==="nao"?"não":"?"}</span>
+      <span class="step-bar" aria-hidden="true"><i style="width:${Math.round(progress(s.id)*100)}%"></i></span></a></li>`;
+  }).join("");
+  $("#step-select").innerHTML = STEPS.map((s,i)=>`<option value="${s.id}"${s.id===cur?" selected":""}>${i+1}. ${esc(s.title)}</option>`).join("");
+}
+function render(keepScroll){
+  const id = current();
+  document.body.classList.toggle("is-home", id === "home");
+  if (id === "home"){ $("#view").innerHTML = homeHTML(); renderNav(); showSave(); return; }
+  const i = STEPS.findIndex(s=>s.id===id); const s = STEPS[i];
+  const y = window.scrollY;
+  const tag = state.protocolo.tipo === "SPAR" ? "SPAR-4-SLR: " + s.spar : "PRISMA 2020: " + s.prisma;
+  const prev = STEPS[i-1], next = STEPS[i+1];
+  $("#view").innerHTML = `
+    ${state.exemplo?`<div class="example-banner"><span><b>Projeto de exemplo.</b> Os dados são fictícios e servem para mostrar a ferramenta preenchida.</span><button class="btn btn-sm" data-action="novo">Começar meu projeto</button></div>`:""}
+    <div class="step-head">
+      <div class="eyebrow"><span>Etapa ${i+1} de ${STEPS.length}</span>${id!=="inicio"?`<span class="tag">${esc(tag)}</span>`:""}</div>
+      <h1>${id==="inicio"?"Dados do projeto":esc(s.title)}</h1>
+      ${INTRO[id]?`<p class="lead">${INTRO[id]}</p>`:""}
+    </div>
+    <div class="stack">${V[id]()}</div>
+    <div style="height:18px"></div>
+    ${guiaBlock(id)}
+    ${aiBlock(id)}
+    <div class="pager">
+      ${prev?`<button class="btn" data-action="go" data-to="${prev.id}">← ${esc(prev.title)}</button>`:"<span></span>"}
+      ${next?`<button class="btn btn-primary" data-action="go" data-to="${next.id}">${esc(next.title)} →</button>`:""}
+    </div>`;
+  renderNav(); showSave();
+  if (keepScroll) window.scrollTo(0, y);
+}
+const INTRO = {
+  inicio: "Essas informações abrem o relatório, a metodologia e a declaração. Depois, siga para a pergunta de pesquisa.",
+  pergunta: "A pergunta delimita tudo o que vem depois: termos de busca, critérios de inclusão e categorias de análise.",
+  protocolo: "O protocolo define como a revisão será conduzida e relatada. Escolha um e siga-o do começo ao fim.",
+  busca: "Registre a busca com detalhe suficiente para que outra pessoa consiga repeti-la e chegar aos mesmos números.",
+  selecao: "A seleção aplica os critérios de elegibilidade aos registros encontrados. O fluxograma mostra quantos ficaram em cada passo e por quê.",
+  bibliometria: "Descreve a estrutura do campo: quem publica, onde, quem cita quem e quais temas se agrupam.",
+  lexicometria: "Analisa o vocabulário dos textos para encontrar classes de sentido e relações entre palavras.",
+  codificacao: "Cada estudo incluído é lido e codificado em uma matriz. A síntese agrupa os códigos e responde à pergunta.",
+  agenda: "A agenda transforma lacunas em perguntas para pesquisas futuras.",
+  relatorio: "Confira o que falta, revise a declaração de uso de IA e baixe os arquivos."
+};
+
+/* ---------- Eventos ---------- */
+function onField(t){
+  const p = t.dataset.path; if (!p) return;
+  if (t.type === "checkbox"){
+    const arr = (getP(p) || []).slice(); const i = arr.indexOf(t.value);
+    if (t.checked && i < 0) arr.push(t.value); if (!t.checked && i >= 0) arr.splice(i,1);
+    if (p === "codificacao.fws"){
+      if (t.value === "NENHUM") { setP(p, []); }
+      else setP(p, arr.filter(x => x !== "NENHUM"));
+    } else setP(p, arr);
+  } else setP(p, t.value);
+  if (/\.fin$/.test(p)){ const f = fin(t.value); if (f && f.cor) setP(p.replace(/\.fin$/,".cor"), f.cor); if (t.value === "iap") setP(p.replace(/\.fin$/,".tipo"), "IAP"); }
+  const m = p.match(/^ia\.(\w+)\.usou$/);
+  if (m && t.value === "sim"){ const b = state.ia[m[1]]; if (!b.usos || !b.usos.length) b.usos = [novoUso()]; }
+  if (p === "relatorio.promptsOnde" && !state.relatorio.declaracao){ /* regenerated on render */ }
+  touch();
+  if (t.dataset.rerender !== undefined || p === "lexicometria.tecnicas") render(true);
+  else {
+    if (t.dataset.live === "cols"){ const mb = $("#matrix-box"); if (mb) mb.innerHTML = matrixHTML(); const sb = $("#sintese-box"); if (sb) sb.innerHTML = sinteseHTML(); }
+    if (t.dataset.live === "kappa"){ const kb = $("#kappa-box"); if (kb) kb.innerHTML = kappaHTML(); }
+    if (t.dataset.live === "flow"){ const fb = $("#flow-box"); if (fb) fb.innerHTML = flowHTML(); const ti = $("#total-ident"); if (ti) ti.textContent = flow().ident; }
+    renderNavLight();
+  }
+}
+let navT; function renderNavLight(){ clearTimeout(navT); navT = setTimeout(renderNav, 250); }
+const novoUso = () => ({tipo:"IAG", plano:"", salvaguarda:"", ferramenta:"", versao:"", data:today(), fin:"", cor:"", descr:"", prompt:"", saida:"", dados:"", verif:"", resp:state.meta.responsavelIA||""});
+
+document.addEventListener("input", e => { const t = e.target; if (t.matches("input[type=text],input[type=number],input[type=date],textarea")) onField(t); });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "step-select"){ location.hash = t.value; return; }
+  if (t.id === "file-in"){ importFile(t.files[0]); t.value = ""; return; }
+  if (t.id === "matrix-in"){ importMatrix(t.files[0]); t.value = ""; return; }
+  if (t.matches("select,input[type=checkbox],input[type=radio]")) onField(t);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-action]"); if (!b) return;
+  const a = b.dataset.action, i = +b.dataset.i;
+  const rr = () => { touch(); render(true); };
+  switch(a){
+    case "go": location.hash = b.dataset.to; break;
+    case "add-base": state.busca.bases.push({nome:"",string:"",campos:"",data:"",n:""}); rr(); break;
+    case "del-base": state.busca.bases.splice(i,1); if (!state.busca.bases.length) state.busca.bases.push({nome:"",string:"",campos:"",data:"",n:""}); rr(); break;
+    case "add-motivo": state.selecao.motivos.push({motivo:"",n:""}); rr(); break;
+    case "del-motivo": state.selecao.motivos.splice(i,1); if (!state.selecao.motivos.length) state.selecao.motivos.push({motivo:"",n:""}); rr(); break;
+    case "add-row": state.codificacao.matriz.push({}); rr(); break;
+    case "del-row": state.codificacao.matriz.splice(i,1); if (!state.codificacao.matriz.length) state.codificacao.matriz.push({}); rr(); break;
+    case "add-uso": { const s = b.dataset.step; state.ia[s].usos = state.ia[s].usos || []; state.ia[s].usos.push(novoUso()); rr(); break; }
+    case "del-uso": { const s = b.dataset.step; state.ia[s].usos.splice(i,1); if (!state.ia[s].usos.length) state.ia[s].usou = ""; rr(); break; }
+    case "montar-pergunta": {
+      const c = state.pergunta.campos, v = k => (c[k]||"").trim() || `[${k}]`;
+      const txt = state.pergunta.fw === "CIMO"
+        ? `Em ${v("C")}, por meio de quais mecanismos (${v("M")}) ${v("I")} influencia ${v("O")}?`
+        : `Na perspectiva de ${v("P")}, em ${v("S")}, como ${v("I")}${(c.C||"").trim()?", em comparação com "+c.C.trim()+",":""} é avaliado em termos de ${v("E")}?`;
+      if (state.pergunta.texto && state.pergunta.texto.trim()){
+        confirmBox("Substituir a pergunta?", "Já existe um texto no campo da pergunta. O rascunho vai substituí-lo.", "Substituir", () => { state.pergunta.texto = txt; rr(); });
+      } else { state.pergunta.texto = txt; rr(); }
+      break; }
+    case "exemplo":
+      confirmBox("Abrir o projeto de exemplo?", "O exemplo substitui o que está salvo neste navegador. Se já começou um projeto, baixe o backup antes.", "Abrir exemplo", () => { state = exemplo(); touch(); location.hash = "relatorio"; render(); });
+      break;
+    case "novo":
+      confirmBox("Começar um projeto novo?", "Isso apaga o projeto salvo neste navegador. Se quiser guardar o atual, baixe o backup antes.", "Começar do zero", () => { state = blank(); touch(); location.hash = "inicio"; render(); window.scrollTo(0,0); });
+      break;
+    case "importar": $("#file-in").click(); break;
+    case "export-json": offerFile(`trilha-${slug()}-${today()}.json`, JSON.stringify(state, null, 2)); break;
+    case "export-md": offerFile(`relatorio-${slug()}.md`, buildMD()); break;
+    case "refs-apa": offerFile(`referencias-apa-${slug()}.txt`, buildRefs("apa")); break;
+    case "refs-abnt": offerFile(`referencias-abnt-${slug()}.txt`, buildRefs("abnt")); break;
+    case "export-txt": offerFile(`relatorio-${slug()}.txt`, mdToTxt(buildMD())); break;
+    case "decl-txt": offerFile(`declaracao-ia-${slug()}.txt`, $("#decl").value); break;
+    case "met-download-txt": offerFile(`metodologia-${slug()}.txt`, mdToTxt($("#met").value)); break;
+    case "export-csv": offerFile(`registro-ia-${slug()}.csv`, buildCSV()); break;
+    case "export-matriz": offerFile(`matriz-${slug()}.csv`, buildMatrixCSV()); break;
+    case "export-matriz-xlsx": offerFile(`matriz-${slug()}.xlsx`, buildXlsx(matrixRows(true), "Matriz")); break;
+    case "modelo-xlsx": offerFile(`modelo-matriz-${slug()}.xlsx`, buildXlsx(matrixRows(false), "Matriz")); break;
+    case "modelo-csv": offerFile(`modelo-matriz-${slug()}.csv`, "\ufeff" + matrixRows(false).map(r=>r.map(csvCell).join(";")).join("\r\n")); break;
+    case "importar-matriz": $("#matrix-in").click(); break;
+    case "imp-append": case "imp-replace": {
+      if (!pendingImport) { closeModal(); break; }
+      const cur = state.codificacao.matriz.filter(r => Object.values(r).some(filled));
+      state.codificacao.matriz = a === "imp-append" ? cur.concat(pendingImport) : pendingImport.slice();
+      if (!state.codificacao.matriz.length) state.codificacao.matriz = [{}];
+      const n = pendingImport.length; pendingImport = null; closeModal(); rr(); toast(n + " estudo(s) importado(s)."); break; }
+    case "lang": state.relatorio.lang = b.dataset.lang; state.relatorio.declaracao = ""; rr(); break;
+    case "regen-decl": state.relatorio.declaracao = ""; rr(); toast("Declaração gerada de novo."); break;
+    case "copy-decl": { const ta = $("#decl"); copy(ta.value, ta); break; }
+    case "met-copy": { const ta = $("#met"); copy(ta.value, ta); break; }
+    case "met-download": offerFile(`metodologia-${slug()}.md`, $("#met").value); break;
+    case "met-lang": state.relatorio.metLang = b.dataset.lang; state.relatorio.metodologia = ""; rr(); break;
+    case "met-regen": state.relatorio.metodologia = ""; rr(); toast("Metodologia gerada de novo."); break;
+    case "copy-modal": { const ta = $("#modal-text"); copy(ta.value, ta); break; }
+    case "copy-prompt": { const pre = document.getElementById(b.dataset.target); copyPre(pre); break; }
+    case "usar-guia": {
+      const s = b.dataset.step, x = GUIA[s].passos[i], F = fin(x.fin);
+      const blk = state.ia[s] = state.ia[s] || {}; blk.usou = "sim"; blk.usos = blk.usos || [];
+      const u = Object.assign(novoUso(), {fin:x.fin, cor:F?F.cor:"", prompt:fillP(x)});
+      const vazio = blk.usos.length === 1 && !blk.usos[0].ferramenta && !blk.usos[0].fin && !blk.usos[0].prompt;
+      if (vazio) blk.usos[0] = u; else blk.usos.push(u);
+      touch(); render(true);
+      const el = document.getElementById("ai-h-" + s); el && el.scrollIntoView({behavior:"smooth", block:"start"});
+      toast("Uso adicionado ao registro. Complete ferramenta, versão e verificação.");
+      break; }
+    case "close": closeModal(); break;
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+function importFile(file){
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (!data || data.version !== 1 || !data.meta) throw new Error();
+      confirmBox("Abrir este backup?", `Projeto: <b>${esc(data.meta.titulo || "sem título")}</b>. Ele substitui o que está salvo neste navegador.`, "Abrir backup", () => { state = merge(blank(), data); touch(); location.hash = "inicio"; render(); });
+    } catch(e){ modal(`<h2>Arquivo não reconhecido</h2><p>Escolha um arquivo .json baixado pelo botão Backup desta ferramenta.</p><div class="row-actions"><button class="btn" data-action="close">Fechar</button></div>`); }
+  };
+  r.readAsText(file);
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+render();
+})();
+</script>
+
+</body></html>

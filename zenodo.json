@@ -1,0 +1,40 @@
+{
+  "title": "Trilha da Revisão Sistemática: ferramenta web para revisão sistemática da literatura com registro do uso de IA",
+  "upload_type": "software",
+  "description": "<p>Ferramenta web gratuita, executada inteiramente no navegador, que conduz uma revisão sistemática da literatura (RSL) em dez etapas: projeto, pergunta de pesquisa (CIMO ou SPICE), protocolo (SPAR-4-SLR ou PRISMA 2020), busca, seleção (com fluxograma e kappa de Cohen), análise bibliométrica, análise lexicométrica, codificação e síntese (IMO, ADO, TCCM), agenda de pesquisa e relatório.</p><p>Em cada etapa, a ferramenta oferece guias e prompts para o uso ético de inteligência artificial e registra cada uso (tipo de IA, ferramenta, versão, data, finalidade, prompt, dados inseridos e verificação), classificando-o em um semáforo de risco (verde, âmbar, vermelho) baseado na Portaria CNPq nº 3.004/2026 e nas orientações da Springer Nature. Gera relatório, rascunho da seção de metodologia e declaração de uso de IA em português ou inglês, além de referências em APA 7 e ABNT NBR 6023:2018. Nenhum dado é enviado a servidores.</p><p>Ferramenta do curso <em>Uso de IA em revisões sistemáticas da literatura: aplicações, limites e boas práticas na pesquisa científica</em>. Versão publicada: https://garagemdeinovacao.com.br/ferramentas/rsl/</p>",
+  "creators": [
+    {
+      "name": "Raposo, Larissa",
+      "affiliation": "Escola Superior de Propaganda e Marketing (ESPM)",
+      "orcid": "0000-0001-8405-1224"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "por",
+  "version": "1.0.0",
+  "keywords": [
+    "revisão sistemática da literatura",
+    "systematic literature review",
+    "inteligência artificial",
+    "artificial intelligence",
+    "SPAR-4-SLR",
+    "PRISMA 2020",
+    "declaração de uso de IA",
+    "bibliometria",
+    "lexicometria",
+    "metodologia científica"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://garagemdeinovacao.com.br/ferramentas/rsl/",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.23069611",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

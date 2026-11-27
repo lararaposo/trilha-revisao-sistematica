@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o conforme os metadados abaixo."
+type: software
+title: "Trilha da Revisão Sistemática: ferramenta web para revisão sistemática da literatura com registro do uso de IA"
+version: 1.0.0
+date-released: 2026-11-27   # PREENCHER: data do release no GitHub
+doi: 10.5281/zenodo.XXXXXXX # PREENCHER depois do primeiro release (use o "Concept DOI")
+license: MIT
+url: "https://garagemdeinovacao.com.br/ferramentas/rsl/"
+repository-code: "https://github.com/lararaposo/trilha-revisao-sistematica" # CONFERIR nome do repositório
+abstract: >-
+  Ferramenta web gratuita, executada inteiramente no navegador, que conduz uma
+  revisão sistemática da literatura em dez etapas (projeto, pergunta de
+  pesquisa, protocolo, busca, seleção, análise bibliométrica, análise
+  lexicométrica, codificação e síntese, agenda de pesquisa e relatório).
+  Em cada etapa oferece guias e prompts para o uso ético de IA e registra cada
+  uso (ferramenta, versão, data, finalidade, prompt, dados inseridos e
+  verificação), classificando-o em um semáforo de risco baseado na Portaria
+  CNPq nº 3.004/2026 e nas orientações da Springer Nature. Gera relatório,
+  rascunho de metodologia, declaração de uso de IA e referências em APA e ABNT.
+authors:
+  - family-names: Raposo
+    given-names: Larissa
+    orcid: "https://orcid.org/0000-0001-8405-1224"
+    affiliation: "Escola Superior de Propaganda e Marketing (ESPM)"  # CONFERIR
+keywords:
+  - revisão sistemática da literatura
+  - systematic literature review
+  - inteligência artificial
+  - artificial intelligence
+  - SPAR-4-SLR
+  - PRISMA 2020
+  - declaração de uso de IA
+  - bibliometria
+  - lexicometria
+  - metodologia científica
+references:
+  - type: software
+    title: "Script completo para análise bibliométrica no R com Bibliometrix"
+    authors:
+      - family-names: Raposo
+        given-names: Larissa
+    year: 2026
+    doi: 10.5281/zenodo.23069611
