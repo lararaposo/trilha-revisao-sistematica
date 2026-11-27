@@ -202,6 +202,9 @@ tr:last-child td{border-bottom:none}
 .kstat b{font-size:1.25rem;font-weight:500}
 @media (max-width:640px){.kappa-res{grid-template-columns:repeat(2,minmax(0,1fr))}.kappa-grid{grid-template-columns:76px repeat(2,minmax(0,1fr))}}
 .btn-tool{border-color:var(--accent);color:var(--accent)}
+.cite-box{font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:.82rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:4px 0 8px;overflow-wrap:anywhere;user-select:all}
+.cite-lbl{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.links-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn-tool:hover{background:var(--accent);color:var(--accent-ink)}
 .guia-check{color:var(--muted)}
 .guia-check b{color:var(--ink)}
@@ -295,6 +298,7 @@ body.is-home .rail,body.is-home .mobile-nav{display:none!important}
     </a>
     <div class="save-status" id="save-status" role="status"><span class="dot"></span><span id="save-text">Os dados ficam só neste navegador</span></div>
     <div class="top-actions">
+      <button class="btn btn-sm btn-ghost" data-action="citar" title="Como citar, código-fonte e instruções de uso">Como citar</button>
       <button class="btn btn-sm" data-action="export-json" title="Baixar backup do projeto (.json)">Backup <span class="lbl">(.json)</span></button>
       <button class="btn btn-sm" data-action="importar" title="Abrir um backup salvo">Abrir backup</button>
       <button class="btn btn-sm btn-ghost" data-action="novo">Novo projeto</button>
@@ -1756,6 +1760,31 @@ function exemplo(){
 /* ---------- Navegação e render ---------- */
 
 const HOME_DESC = {inicio:"Título, autoria, área e objetivo da revisão."};
+/* ---------- Citação e links do projeto ----------
+   Depois do primeiro release no GitHub, troque ZENODO_DOI pelo Concept DOI gerado pelo Zenodo. */
+const VERSAO = "1.0.0";
+const ZENODO_DOI = "10.5281/zenodo.XXXXXXX";
+const GITHUB_URL = "https://github.com/lararaposo/trilha-revisao-sistematica";
+const ZENODO_URL = "https://doi.org/" + ZENODO_DOI;
+const CITE = {
+  apa: `Raposo, L. (2026). Trilha da Revisão Sistemática: ferramenta web para revisão sistemática da literatura com registro do uso de IA (Versão ${VERSAO}) [Software]. Zenodo. https://doi.org/${ZENODO_DOI}`,
+  abnt: `RAPOSO, L. Trilha da Revisão Sistemática: ferramenta web para revisão sistemática da literatura com registro do uso de IA. Versão ${VERSAO}. [S. l.]: Zenodo, 2026. Software. DOI: ${ZENODO_DOI}.`
+};
+function citeHTML(){
+  return `<p>As <b>instruções de uso</b>, a documentação técnica e o código-fonte estão no GitHub. O registro com DOI, para citação, está no Zenodo.</p>
+    <div class="links-row">
+      <a class="btn btn-tool" href="${GITHUB_URL}#como-usar" target="_blank" rel="noopener">GitHub: instruções de uso e código ↗</a>
+      <a class="btn btn-tool" href="${ZENODO_URL}" target="_blank" rel="noopener">Zenodo: registro e DOI ↗</a>
+    </div>
+    <div class="cite-lbl">APA 7</div>
+    <div class="cite-box" id="cite-apa">${esc(CITE.apa)}</div>
+    <div class="cite-lbl">ABNT NBR 6023:2018</div>
+    <div class="cite-box" id="cite-abnt">${esc(CITE.abnt)}</div>
+    <div class="row-actions">
+      <button class="btn btn-primary" data-action="copy-cite" data-fmt="apa">Copiar citação (APA)</button>
+      <button class="btn" data-action="copy-cite" data-fmt="abnt">Copiar citação (ABNT)</button>
+    </div>`;
+}
 function homeHTML(){
   const temProjeto = !state.exemplo && ([state.meta.titulo, state.meta.autores, state.meta.objetivo, state.pergunta.texto].some(filled) || Object.values(state.ia||{}).some(b => b && b.usou));
   const ctas = `<div class="home-cta">
@@ -1812,6 +1841,11 @@ function homeHTML(){
   </section>
 
   <div class="callout accent"><span><b>Seus dados não saem deste navegador.</b> Nada é enviado a servidores. O progresso fica salvo neste computador e neste navegador. Para trocar de computador ou guardar uma cópia, use <b>Backup (.json)</b> no topo da página.</span></div>
+
+  <section class="card stack" id="como-citar">
+    <h2>Instruções de uso e como citar</h2>
+    ${citeHTML()}
+  </section>
 
   <section class="card home-final">
     <h2>Vamos começar?</h2>
@@ -1962,6 +1996,8 @@ document.addEventListener("click", e => {
     case "met-download": offerFile(`metodologia-${slug()}.md`, $("#met").value); break;
     case "met-lang": state.relatorio.metLang = b.dataset.lang; state.relatorio.metodologia = ""; rr(); break;
     case "met-regen": state.relatorio.metodologia = ""; rr(); toast("Metodologia gerada de novo."); break;
+    case "citar": modal(`<h2>Como citar a Trilha</h2>${citeHTML()}<div class="row-actions" style="margin-top:8px"><button class="btn btn-ghost" data-action="close">Fechar</button></div>`); break;
+    case "copy-cite": { const f = b.dataset.fmt === "abnt" ? "abnt" : "apa"; const el = document.getElementById("cite-" + f); navigator.clipboard ? navigator.clipboard.writeText(CITE[f]).then(() => toast("Citação copiada."), () => { if (el){ const r=document.createRange(); r.selectNodeContents(el); const w=getSelection(); w.removeAllRanges(); w.addRange(r);} toast("Citação selecionada. Use Ctrl+C ou Cmd+C para copiar."); }) : toast("Selecione a citação e use Ctrl+C ou Cmd+C."); break; }
     case "copy-modal": { const ta = $("#modal-text"); copy(ta.value, ta); break; }
     case "copy-prompt": { const pre = document.getElementById(b.dataset.target); copyPre(pre); break; }
     case "usar-guia": {
