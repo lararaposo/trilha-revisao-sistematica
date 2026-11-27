@@ -4,7 +4,7 @@ type: software
 title: "Trilha da Revisão Sistemática: ferramenta web para revisão sistemática da literatura com registro do uso de IA"
 version: 1.0.0
 date-released: 2026-11-27   # PREENCHER: data do release no GitHub
-doi: 10.5281/zenodo.XXXXXXX # PREENCHER depois do primeiro release (use o "Concept DOI")
+doi: 10.5281/zenodo.24587204 # PREENCHER depois do primeiro release (use o "Concept DOI")
 license: MIT
 url: "https://garagemdeinovacao.com.br/ferramentas/rsl/"
 repository-code: "https://github.com/lararaposo/trilha-revisao-sistematica" # CONFERIR nome do repositório
