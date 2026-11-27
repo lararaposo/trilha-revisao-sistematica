@@ -1,6 +1,6 @@
 # Trilha da Revisão Sistemática
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24587204.svg)](https://doi.org/10.5281/zenodo.24587204)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-informational)
 
